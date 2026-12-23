@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OSINT projects</title>
+<meta name="description" content="Open-source investigation projects, one per folder. Includes an interactive map of the old walled town of Lujiang, Anhui, laid over a 1945 street map, a 1969 spy-satellite photo and today's OpenStreetMap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--ink:light-dark(#141414,#eef0ec);--mute:light-dark(#5b605d,#a3a9a5);--line:light-dark(#e0e3e1,#2e3331);--soft:light-dark(#f2f3f2,#1c201e);--red:light-dark(#c8321c,#ff7358)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+a{color:var(--red)}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header.w{padding-top:56px;padding-bottom:28px}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:60ch;font-size:17px}
+.card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:var(--bg);transition:box-shadow .2s}
+.card:hover{box-shadow:0 2px 6px #0000001a,0 8px 24px #00000014}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.card img{width:100%;height:100%;object-fit:cover;display:block;background:#0a1512;aspect-ratio:1020/700}
+.body{padding:24px 26px}
+.tag{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.card h2{font-size:26px;line-height:1.15;margin:0 0 4px}
+.card h2 span{display:block;font-size:18px;font-weight:600;color:var(--mute);margin-top:4px}
+.card p{margin:12px 0 0}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.layers li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:13px}
+.go{display:inline-block;margin-top:18px;font-weight:700;color:var(--red)}
+@media(max-width:720px){.card{grid-template-columns:minmax(0,1fr)}}
+footer.w{padding-top:32px;padding-bottom:56px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w">
+<h1>OSINT</h1>
+<p>Open-source investigations, one folder per project: old maps, declassified imagery and public data, lined up and checked against each other.</p>
+</header>
+<main class="w">
+<a class="card" href="lujiang-old-town/">
+<img src="lujiang-old-town/preview.jpg" alt="The old walled town of Lujiang traced over a 1969 satellite photo, with gates and temples marked" width="1020" height="700">
+<div class="body">
+<p class="tag">Historical geography · Anhui, China</p>
+<h2>Old Lujiang on today’s streets<span lang="zh">庐江老城今昔对照</span></h2>
+<p>Where the walls, gates, canal and temples of the old county town stood, found by lining up four maps from four eras. 26 landmarks, each rated by how sure the placement is, with notes in English and Chinese.</p>
+<ul class="layers"><li>1885 drawing</li><li>1945 street map</li><li>1969 CORONA photo</li><li>OpenStreetMap today</li></ul>
+<span class="go">Open the map →</span>
+</div>
+</a>
+</main>
+<footer class="w">
+Code under <a href="https://github.com/clp93/osint/blob/main/LICENSE">MIT</a>; text and data under <a href="https://github.com/clp93/osint/blob/main/LICENSE-CONTENT.md">CC BY-SA 4.0</a>; imagery credits in each project’s ATTRIBUTION.md. Source on <a href="https://github.com/clp93/osint">GitHub</a>.
+</footer>
+</body>
+</html>
