@@ -44,7 +44,7 @@ a{color:var(--red)}
 .tools button:disabled{opacity:.35;cursor:default;background:transparent}
 .tools hr{border:0;border-top:1px solid var(--cline);margin:3px 7px}
 .ov button:focus-visible,.ov input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-.key{top:12px;left:12px;width:280px;max-height:calc(100% - 150px);overflow:auto;padding:0 0 10px;font-size:13.5px;line-height:1.3;overscroll-behavior:contain}
+.key{bottom:12px;right:12px;width:280px;max-height:calc(100% - 330px);overflow:auto;padding:0 0 10px;font-size:13.5px;line-height:1.3;overscroll-behavior:contain}
 .kh{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 0 16px;position:sticky;top:0;background:var(--card);z-index:1}
 .kh h2{font-size:16px;margin:0;font-weight:700}
 .kx{width:40px;height:40px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--cmute);font-size:24px;line-height:1}
@@ -62,6 +62,7 @@ a{color:var(--red)}
 .krow svg,.cat svg{flex:none}
 .hint{top:12px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;pointer-events:none;white-space:nowrap;transition:opacity .5s;background:#202124;color:#fff;border-radius:999px;box-shadow:0 2px 6px #0004}
 .hint.gone{opacity:0}
+.stage.keyon .tl{left:12px;transform:none;width:min(620px,calc(100% - 328px))}
 .tl{left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 12px 8px 8px;align-items:start}
 #play{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;margin-top:2px;box-shadow:0 1px 3px #0003}
 #play[aria-pressed=true]{background:var(--cpress);color:var(--red);box-shadow:none}
@@ -78,7 +79,7 @@ a{color:var(--red)}
 .attr{margin:2px 0 0;font-size:11px;text-align:center;color:var(--cmute)}.attr a{color:inherit}
 .cap{margin:0;font-size:12.5px;line-height:1.35;color:var(--cmute);text-align:center;min-height:2.7em}
 @media(max-width:520px){.stops span{display:none}.stops button{min-height:32px}.cap{min-height:0}}
-@media(max-width:600px){.tools{flex-direction:row}.tools hr{border:0;border-left:1px solid var(--cline);margin:7px 3px}.hint{top:68px;font-size:12.5px;white-space:normal;width:max-content;max-width:calc(100% - 24px);text-align:center}.tl{padding:6px 10px 6px 6px}.cap{font-size:12px}.key{top:68px;left:12px;right:12px;width:auto;max-height:calc(100% - 200px)}}
+@media(max-width:600px){.tools{flex-direction:row}.tools hr{border:0;border-left:1px solid var(--cline);margin:7px 3px}.hint{top:68px;font-size:12.5px;white-space:normal;width:max-content;max-width:calc(100% - 24px);text-align:center}.tl{padding:6px 10px 6px 6px}.cap{font-size:12px}.key{left:12px;right:12px;width:auto}}
 </style>
 <main class="stage" id="stage">
 <svg id="m" tabindex="0" role="region" aria-roledescription="map" aria-label="Map of old Lujiang"></svg>
@@ -93,7 +94,7 @@ a{color:var(--red)}
 </div>
 <div class="ov card key" id="key" hidden role="region" aria-labelledby="keyh"></div>
 <p class="ov hint" id="hint" data-t="hint"></p>
-<div class="ov card tl">
+<div class="ov card tl" id="tlc">
 <button id="play" aria-pressed="false" data-ta="play"></button>
 <div>
 <div class="stops" role="group" aria-label="Year">
@@ -235,8 +236,8 @@ const dotEls=[...$('dots').children],wlEls=[...$('wl').children];
 let V={cx:845,cy:510,s:1},W=0,H=0,fitS=1,booted=false,started=false,pending={},anim=0;
 const lims=()=>[Math.min(W/1371,H/995)*.9,fitS*7];
 const clampV=v=>{const[a,b]=lims();v.s=Math.max(a,Math.min(b,v.s));v.cx=Math.max(0,Math.min(1371,v.cx));v.cy=Math.max(0,Math.min(995,v.cy));return v};
-const padL=()=>S.key&&W>=860?296:0;
-const home=()=>{const s=Math.min((W-padL())/890,(H-100)/720)*.97;return{cx:845-padL()/2/s,cy:510+45/s,s}};
+const padR=()=>S.key&&W>=900?296:0;
+const home=()=>{const s=Math.min((W-padR())/890,(H-100)/720)*.97;return{cx:845+padR()/2/s,cy:510+45/s,s}};
 const draw=()=>{if(!W)return;const w=W/V.s,h=H/V.s;m.setAttribute('viewBox',`${(V.cx-w/2).toFixed(2)} ${(V.cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
 const k=1/V.s,z=V.s/fitS;
 for(const p of P){p.el.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${k})`);p.el.classList.toggle('lab',S.names&&(V.s>=(p.t==1?.7:p.t==2?1.15:1.75)))}
@@ -280,7 +281,7 @@ document.querySelectorAll('.li').forEach(b=>b.classList.toggle('on',+b.dataset.i
 if(i<0){$('detail').hidden=true;$('browse').hidden=false;if(src!='hash'&&location.hash.length>1)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 if(src=='back')$('q').focus({preventScroll:true});return}
 const p=P[i];$('pins').append(p.el);showDetail(p,src=='list'||src=='nav');$('detail').hidden=false;$('browse').hidden=true;$('side').scrollTop=0;
-const s=Math.max(V.s,fitS*1.8),t={cx:p.x-padL()/2/s,cy:p.y+40/s,s};if(src=='boot'){Object.assign(V,clampV(t));draw()}else fly(t);
+const s=Math.max(V.s,fitS*1.8),t={cx:p.x+padR()/2/s,cy:p.y+40/s,s};if(src=='boot'){Object.assign(V,clampV(t));draw()}else fly(t);
 if(src!='hash'&&location.hash!='#'+p.id)try{history.replaceState(null,'','#'+p.id)}catch(e){}};
 addEventListener('hashchange',()=>{const p=P.find(p=>'#'+p.id==location.hash);select(p?p.i:-1,'hash')});
 
@@ -311,7 +312,8 @@ $('play').onclick=()=>{if(playing){stopPlay();return}playing=true;playUI();if(S.
 $('fade').addEventListener('input',e=>{stopPlay();cancelAnimationFrame(et);setEra(+e.target.value)});
 document.querySelectorAll('.stops button').forEach(b=>b.onclick=()=>{stopPlay();tweenEra(+b.dataset.v)});
 
-const setKey=on=>{S.key=on;$('key').hidden=!on;$('tKey').setAttribute('aria-pressed',on)};
+const placeKey=()=>{const wide=W>=900,k=$('key');stage.classList.toggle('keyon',!!S.key&&wide);if(wide){k.style.bottom='';k.style.maxHeight=''}else{const b=$('tlc').offsetHeight+24;k.style.bottom=b+'px';k.style.maxHeight=`calc(100% - ${b+(W<=600?76:330)}px)`}};
+const setKey=on=>{S.key=on;$('key').hidden=!on;$('tKey').setAttribute('aria-pressed',on);placeKey()};
 const renderKey=()=>{const t=tx(),cnt=c=>P.filter(p=>p.cat==c).length,ico=x=>`<svg width="40" height="28" viewBox="-20 -14 40 28" aria-hidden="true">${x}</svg>`,sw=x=>`<svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true"><rect width="40" height="22" rx="5" fill="#34443e"/>${x}</svg>`;
 $('key').innerHTML=`<div class="kh"><h2 id="keyh">${t.keyh}</h2><button class="kx" id="kx" aria-label="${t.kclose}" title="${t.kclose}">×</button></div>
 <h3>${t.kplaces}</h3><p class="ktip">${t.ktip}</p>
@@ -347,8 +349,8 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 addEventListener('keydown',e=>{const tg=e.target;if(e.metaKey||e.ctrlKey||e.altKey||tg.matches?.('input,textarea,select'))return;
 if(/^[1-4]$/.test(e.key)){e.preventDefault();stopPlay();tweenEra((+e.key-1)*100)}else if(e.key=='Escape'&&S.sel>=0)select(-1,'back')});
 
-const tryBoot=()=>{if(booted||!started||!W)return;booted=true;if(S.key==null)setKey(W>=860);else setKey(S.key);const pv=pending.V;V=pv?{cx:pv.cx,cy:pv.cy,s:pv.z*fitS}:home();clampV(V);draw();const h=P.find(p=>'#'+p.id==location.hash),si=h?h.i:(pending.sel??-1);if(si>=0)select(si,'boot')};
-const sized=()=>{const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;const z=booted?V.s/fitS:0;W=r.width;H=r.height;fitS=Math.min(W/890,(H-100)/720)*.97;if(booted){V.s=z*fitS;clampV(V);draw()}else tryBoot()};
+const tryBoot=()=>{if(booted||!started||!W)return;booted=true;if(S.key==null)setKey(W>=900);else setKey(S.key);const pv=pending.V;V=pv?{cx:pv.cx,cy:pv.cy,s:pv.z*fitS}:home();clampV(V);draw();const h=P.find(p=>'#'+p.id==location.hash),si=h?h.i:(pending.sel??-1);if(si>=0)select(si,'boot')};
+const sized=()=>{const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;const z=booted?V.s/fitS:0;W=r.width;H=r.height;fitS=Math.min(W/890,(H-100)/720)*.97;if(booted){V.s=z*fitS;clampV(V);draw();placeKey()}else tryBoot()};
 const ro=new ResizeObserver(sized);ro.observe(stage);
 
 window.claude?.hot?.snapshot?.(()=>({hide:S.hide,v:S.v,wall:S.wall,names:S.names,key:S.key,sel:S.sel,tier:S.tier,q:S.q,lang:S.lang,V:W?{cx:V.cx,cy:V.cy,z:V.s/fitS}:null}));
