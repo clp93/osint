@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mach-E manual finder</title>
+<meta name="description" content="A plain-language guide to the 2026 Ford Mustang Mach-E owner's manual. Short bullets combine the manual's 726 topics into 38 sections across 11 chapters that read straight through, with search in everyday words and links to Ford's page for each topic. Yellow header, side contents list. Also: car manual, owner's guide, quick reference.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16171a);--ink:light-dark(#17181b,#f1f1ee);--dim:light-dark(#5b5d63,#a9abb1);--line:light-dark(#dcdcd8,#34363b);--soft:light-dark(#f4f4f0,#212327);--sign:light-dark(#ffd21f,#f2c200);--red:light-dark(#b3261e,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2467d6;outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{scroll-padding-top:84px}
+header{background:var(--sign);color:#17181b;padding-block:26px 22px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 6px}header p{margin:0;max-width:60ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--sign);padding-block:0 12px}
+#q{width:100%;font:600 18px Overpass,system-ui,sans-serif;padding:13px 16px;border:2px solid #17181b;border-radius:8px;background:#fff;color:#17181b}
+#q::placeholder{color:#63656b;font-weight:400}
+.main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-block:28px 60px}
+nav{align-self:start;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow-y:auto}
+nav a{display:flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;text-decoration:none;line-height:1.25}
+nav a:hover{background:var(--soft)}nav>a{font-weight:600}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav div{margin:2px 0 10px 12px;border-left:1px solid var(--line)}nav div a{font-size:15px;color:var(--dim);margin-left:4px}nav div a.on{color:var(--ink);font-weight:600}
+h2{font-size:34px;line-height:1.1;font-weight:800;margin:0 0 20px}
+section{border-top:2px solid var(--ink);padding:18px 0 34px}
+h3{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:800}
+h4{font-size:18px;line-height:1.3;margin:24px 0 6px;font-weight:800}
+.b{margin:0;padding-left:20px;max-width:70ch}.b li{margin:6px 0}
+.warn{background:var(--soft);border-radius:8px;padding:12px 16px 12px 36px;max-width:74ch;margin:10px 0}.warn li::marker{color:var(--red)}
+.hd{display:flex;justify-content:space-between;align-items:start;gap:12px}.hd h3{padding-top:6px}
+button[data-s]{flex:none;width:44px;height:44px;border:0;background:none;color:var(--dim)}button svg{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}button[aria-pressed=true]{color:var(--ink)}button[aria-pressed=true] svg{fill:var(--sign)}
+.sv{list-style:none;margin:0 0 24px;padding:0}.sv li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.sv a{flex:1;padding:8px 0}
+details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--dim);font-weight:600}summary::before{content:"+";font-size:20px}details[open]>summary::before{content:"–"}
+.src{list-style:none;margin:0;padding:0;columns:2;column-gap:32px;font-size:15px}.src li{break-inside:avoid}.src a{display:block;padding:7px 0;line-height:1.35}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.toc div{border-top:2px solid var(--ink);padding:14px 0 24px}
+.toc b a{font-size:20px;font-weight:800;text-decoration:none}.toc p{margin:4px 0 0}.toc p a{display:block;padding:6px 0;text-decoration:none}.toc a:hover{text-decoration:underline}
+.r{display:block;border-top:1px solid var(--line);padding:14px 0;text-decoration:none}.r:hover b{text-decoration:underline}.r small{color:var(--dim);display:block;font-size:14px}mark{background:var(--sign);color:#17181b}
+.n{white-space:nowrap}.jump{display:none;margin:-8px 0 20px}.jump a{display:block;padding:10px 0}.next{display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:14px}.next a{font-weight:600;padding:10px 0}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--dim);font-size:14px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:12px}nav{position:static;display:flex;overflow-x:auto;gap:4px;max-height:none}nav a{flex:none;white-space:nowrap;min-height:44px}nav div{display:none}.jump{display:block}}
+@media(max-width:620px){.src{columns:1}.toc{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="w"><h1>Mach-E manual finder</h1><p>The 2026 Mustang Mach-E manual, rewritten as short bullets you can read straight through.</p></div></header>
+<div class="bar"><div class="w"><input id="q" type="search" autocomplete="off" aria-label="Search the manual" placeholder="Search: trunk, CarPlay, flat tire"></div></div>
+<div class="w main"><nav id="nav" aria-label="Chapters"></nav><main id="out"></main></div>
+<footer><div class="w">An unofficial summary, not made by Ford. It is based on Ford’s online manual as read on December 24, 2026, and leaves detail out. For anything safety-related, open Ford’s page from the list under each section. If this page and your car disagree, go by Ford. <a href="../">More projects</a></div></footer>
+<script id="data" type="text/plain">#Contacting Us
+~|2251633,2131848
+#Introduction
+About This Publication|2500046,2496665
+Using This Publication|2165770,2165002
+#Symbols Glossary
+Symbols Used on Your Vehicle|2289983,2289981
+Symbols Used On Your Instrument Cluster|2417433,2417434
+#Data Privacy
+~|2519348,2518833
+Service Data|2519349,2518834
+Event Data|2519350,2518835
+Settings Data|2292967,2119429
+Connected Vehicle Data|2517216,2516474
+Mobile Device Data|2517217,2516475
+Emergency Call System Data|2519351,2518838
+#Environment
+Protecting the Environment|2323016,1727320
+#Visual Search
+Interior Overview|2411102,2411105
+Exterior Overview|2411103,2411107
+#Child Safety
+~ Precautions|2503277,2503138
+##Child Restraint Anchor Points
+What Are the Child Restraint Anchor Points|2116007,2192414
+Locating the Child Restraint Lower Anchor Points|2116251,2116253
+Locating the Child Restraint Top Tether Anchor Points|2116252,2116254
+##Child Restraints
+Child Restraint Position Information|2080366,2064195
+Child Restraints Recommendation|2080367,2064196
+##Installing Child Restraints
+Using Seatbelts|2166865,2166962
+Using Lower Anchors and Tethers for Children|2166866,2166630
+Installing a Child Restraint in a Center Seat|2172669,2172670
+Combining the Seatbelt and Lower Anchors for Attaching Child Restraints|2166867,2166631
+Using Tether Straps|2166868,2166963
+Booster Seats|2116019,2094485
+~ Locks|2116415,2153982
+##~ Locks – Troubleshooting
+~ Locks – Information Messages|2392077,2392008
+#Seatbelts
+Seatbelt Precautions|2110842,2092931
+Fastening and Unfastening the Seatbelts|2187346,2187348
+##Sensitive Locking Mode
+What is Sensitive Locking Mode|2182041,2181926
+How Does Sensitive Locking Mode Work|2182042,2183604
+##Automatic Locking Mode
+What Is Automatic Locking Mode|2123965,2123966
+When to Use Automatic Locking Mode|2182047,2182048
+Engaging Automatic Locking Mode|2110851,2092939
+Disengaging Automatic Locking Mode|2110852,2092940
+Adjusting the Seatbelts During Pregnancy|2110844,2092933
+Adjusting the Seatbelt Height|2164577,2164578
+##Seatbelt Reminder
+Seatbelt Reminder Indicators|2440656,2440668
+Seatbelt Reminder Audible Warnings|2440657,2440669
+Switching the Seatbelt Reminder On and Off|2412285,2412286
+Checking Seatbelt Status|2534412,2534413
+Checking the Seatbelts|2110847,2173864
+Seatbelt Extensions|2110848,2092937
+#Personal Safety System™
+What Is the Personal Safety System|2146703,2146671
+How Does the Personal Safety System Work|2146704,2146672
+Personal Safety System Components|2146705,2146673
+#Airbags
+How Do the Front Airbags Work|2138457,2127866
+How Do the Side Airbags Work|2136514,2140105
+How Do the Knee Airbags Work|2136515,2136901
+How Does the Safety Canopy™ Work|2174894,2174895
+Airbag Precautions|2503040,2500311
+Properly Adjusting the Driver and Front Passenger Seats|2136518,2127871
+Children and Airbags|2136519,2140980
+##Front Passenger Sensing System
+What Is the Front Passenger Sensing System|2136521,2127873
+How Does the Front Passenger Sensing System Work|2136522,2173865
+Front Passenger Sensing System Precautions|2136523,2127875
+Front Passenger Sensing System Indicators|2136524,2127876
+Crash Sensors and Airbag Indicator|2146872,2146873
+Disposing of Airbags|2136526,2127878
+#Pedestrian Alert System
+What Is the ~|2149481,2149483
+#911 Assist
+What Is ~|2079738,2064229
+How Does ~ Work|2163065,2163428
+Emergency Call Requirements|2079739,2064230
+Emergency Call Limitations|2079740,2064231
+#Keys and Remote Controls
+Remote Control Limitations|2186308,2105517
+Using the Remote Control|2162941,2162944
+Sounding the Panic Alarm|2107730,2165763
+Locating Your Vehicle|2107731,2105536
+Changing the Remote Control Battery|2107732,2127232
+Replacing a Lost Key or Remote Control|2107733,2064286
+Programming the Remote Control|2146713,2124918
+~ Audible Warnings|2387338,2352056
+Using the Valet Mode|2484460,2484261
+##~ – Troubleshooting
+~ – Information Messages|2162949,2105523
+#Phone as a Key - Vehicles With: Phone as a Key
+What Is ~|2335055,2081205
+~ Limitations|2149421,2132810
+Programming Your Phone|2490689,2388019
+Using the Backup Start Passcode|2292978,2265041
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2103918,2149426
+#Doors and Locks
+##Operating the Doors From Outside Your Vehicle
+Unlocking and Locking the Doors Using the Remote Control|2146874,2418516
+Opening and Closing the Doors|2192604,2192605
+##Operating the Doors From Inside Your Vehicle
+Unlocking and Locking the Doors Using the Central Locking|2310264,2418517
+Opening the Doors From Inside Your Vehicle|2188017,2188018
+##Autounlock
+What Is Autounlock|2136913,2129848
+Autounlock Requirements|2317071,2129849
+Switching Autounlock On and Off|2349450,2338712
+##Autolock
+What Is Autolock|2136916,2130407
+Autolock Requirements|2162952,2162248
+Switching Autolock On and Off|2422269,2355894
+##Mislock
+What Is Mislock|2136919,2129862
+Mislock Limitations|2162954,2161342
+Switching Mislock On and Off|2321654,2321655
+~ Audible Warnings|2136904,2129835
+##~ – Troubleshooting
+~ – Warning Lamps|2136923,2165791
+~ – Information Messages|2481862,2481186
+~ – Frequently Asked Questions|2383679,2383680
+#Keyless Entry
+What Is ~|2296826,2225568
+~ Limitations|2079755,2166085
+~ Settings|2445849,2444870
+Using ~|2398038,2398039
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2424889,2088133
+#Keyless Entry Keypad
+What Is the ~|2217836,2207123
+~ Limitations|2217837,2207124
+Locating the ~|2224417,2212448
+~ Master Access Code|2217839,2209932
+~ Personal Access Codes|2217840,2207127
+Using the ~|2481067,2481068
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2217843,2207845
+#Walk Away Lock
+What is ~|2181416,2181420
+How Does ~ Work|2244335,2244336
+~ Limitations|2244835,2244836
+Switching ~ On and Off|2322091,2322100
+Switching ~ Audible Feedback On and Off|2322092,2322101
+#Easy Entry and Exit
+How Does ~ Work|2186105,2151713
+Switching ~ On and Off|2321660,2321661
+#Security
+##Passive Anti-Theft System
+What Is the Passive Anti-Theft System|2138986,2128609
+How Does the Passive Anti-Theft System Work|2182124,2162026
+##Anti-Theft Alarm System
+What Is the Anti-Theft Alarm System|2138989,2128612
+How Does the Anti-Theft Alarm System Work|2457636,2316039
+What Is the Perimeter Alarm|2138991,2128614
+Arming the Anti-Theft Alarm System|2421957,2375663
+Disarming the Anti-Theft Alarm System|2421958,2261395
+##~ – Troubleshooting
+~ – Information Messages|2138997,2128624
+~ – Frequently Asked Questions|2138998,2128625
+#Steering Wheel
+Adjusting the ~|2164591,2192419
+Locking the ~|2392165,2392166
+Horn|2154296,2154297
+Switching the Heated ~ On and Off - Vehicles With: Heated ~|2425933,2440704
+#Wipers and Washers
+##Wipers
+Wiper Precautions|2162660,2159907
+Switching Windshield Wipers On and Off|2426976,2426981
+##Autowipers
+What Are Autowipers|2162663,2159913
+Autowipers Settings|2321670,2321672
+Adjusting the Sensitivity of the Rain Sensor|2426977,2426982
+Switching the Rear Window Wiper On and Off|2426978,2426983
+##Reverse Wipe
+What Is Reverse Wipe|2181094,2168120
+Reverse Wipe Settings|2418204,2373663
+Checking the Wiper Blades|2162647,2159921
+Replacing the Front Wiper Blades|2162648,2175901
+Replacing the Rear Wiper Blades|2181102,2168117
+##Washers
+Washer Precautions|2542540,2534415
+Using the Windshield Washer|2426979,2426984
+Switching the Courtesy Wipe On and Off|2321674,2321675
+Using the Rear Window Washer|2426980,2426985
+Adding Washer Fluid|2162678,2165800
+Washer Fluid Specification|2423365,2422949
+##~ – Troubleshooting
+~ – Warning Lamps|2162650,2159937
+~ – Frequently Asked Questions|2162651,2159938
+#Exterior Lighting
+~ Control|2162710,2160672
+##Headlamps
+Using the High Beam Headlamps|2448656,2448659
+Switching Headlamp Exit Delay On and Off|2177149,2171405
+Headlamp Indicators|2162721,2160676
+##Autolamps
+What Are Autolamps|2162725,2160683
+Autolamp Settings|2417844,2385199
+##Exterior Lamps
+Using the Turn Signal Lamps|2448657,2448660
+Switching the Daytime Running Lamps On and Off - Vehicles With: Configurable Daytime Running Lamps|2389425,2386359
+Using the Front Fog Lamps|2368631,2322990
+Switching Welcome Lighting On and Off|2546085,2546086
+Exterior Lamps On Audible Warning|2162732,2160701
+##Automatic High Beam Control
+How Does Automatic High Beam Control Work|2162734,2160723
+Automatic High Beam Control Precautions|2162735,2160724
+Automatic High Beam Control Requirements|2174903,2174904
+Automatic High Beam Control Limitations|2162737,2160726
+Switching Automatic High Beam Control On and Off|2389427,2386360
+Automatic High Beam Control Indicators|2162739,2160728
+Overriding Automatic High Beam Control|2448661,2448663
+Automatic High Beam Control – Information Messages|2481863,2481093
+~ – Frequently Asked Questions|2490663,2443184
+#Interior Lighting
+Switching All of the Interior Lamps On and Off|2162712,2161371
+Switching the Front Interior Lamps On and Off|2162713,2161372
+Switching the Rear Interior Lamps On and Off|2162714,2161373
+##Interior Lamp Function
+What Is the Interior Lamp Function|2162772,2161374
+Switching the Interior Lamp Function On and Off|2162773,2161375
+Adjusting the Instrument Panel Lighting Brightness|2454350,2443907
+Ambient Lighting - Vehicles With: Ambient Lighting|2493851,2493853
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2209817,2184261
+#Windows
+Opening and Closing the ~|2532407,2532317
+##Global Opening and Closing
+What Is Global Opening and Closing|2137725,2192420
+Using Global Opening|2532409,2237955
+Switching Global Opening On and Off|2478501,2361340
+Using Global Closing|2532385,2532386
+Switching Global Closing On and Off|2478502,2361341
+Window Bounce-Back|2532408,2532318
+Locking the Rear Window Controls|2164129,2276197
+#Interior Mirror
+~ Precautions|2162972,2161413
+##Auto-Dimming ~
+What Is the Auto-Dimming ~|2162974,2053977
+Auto-Dimming ~ Limitations|2162975,2161415
+#Exterior Mirrors
+Adjusting the ~|2079926,2164583
+Folding the ~ - Vehicles With: Manual Folding Mirrors|2079927,2064653
+Folding the ~ - Vehicles With: Power Fold ~|2418818,2418819
+##Auto-Dimming Exterior Mirror
+What Is the Auto-Dimming Exterior Mirror|2419019,2064655
+#Instrument Cluster
+~ Overview|2440235,2440238
+Power Gauge|2235181,2235182
+Speedometer|2139005,2132264
+Vehicle Range Display|2515447,2515453
+High Voltage Battery Gauge|2440237,2440240
+#Instrument Cluster Display
+Brake Coach|2493332,2493333
+#Trip Computer
+Accessing the ~|2321893,2321895
+Resetting the ~|2321894,2321896
+Trip Data|2183884,2183888
+#Remote Start
+Using ~|2509605,2509606
+#Climate Control
+Identifying the ~ Unit|2418982,2418990
+Switching ~ On and Off|2321905,2299060
+Switching Recirculated Air On and Off|2363866,2252867
+Switching Air Conditioning On and Off|2321907,2054160
+Switching Defrost On and Off|2321908,2299063
+Switching Maximum Defrost On and Off|2418983,2418991
+Switching Maximum Cooling On and Off|2418984,2413735
+Switching the Electric Heater On and Off|2418985,2418992
+Switching the Heated Rear Window On and Off|2418986,2418993
+Setting the Blower Motor Speed|2418987,2418994
+Switching the Heated Mirrors On and Off|2426079,2426217
+Setting the Temperature|2418988,2418995
+Directing the Flow of Air|2321917,2299066
+##Auto Mode
+Switching Auto Mode On and Off|2418989,2418344
+Switching Dual Mode On and Off|2321921,2299067
+~ – Warning Lamps|2455060,2421971
+Air Conditioning System Refrigerant|2451123,2450893
+#Interior Air Quality
+What Is the Cabin Air Filter|2136529,2059794
+Replacing the Cabin Air Filter|2154330,2181446
+#Front Seats
+Front Seat Precautions|2121071,2114043
+Sitting in the Correct Position|2121072,2114044
+##Ventilated Seats
+Ventilated Seat Precautions|2425348,2114064
+Switching the Ventilated Seats On and Off|2425349,2280846
+#Rear Seats
+##Manual Seats
+Head Restraint Components|2121104,2122682
+Adjusting the Head Restraint|2304503,2304505
+Removing the Head Restraint|2304504,2304506
+Installing the Head Restraint|2121107,2146893
+Folding the Seat Backrest|2126831,2126833
+Unfolding the Seat Backrest|2126832,2126834
+#Rear Occupant Alert System
+What is the ~|2384268,2301900
+How Does the ~ Work|2481849,2481850
+~ Precautions|2149488,2149463
+~ Limitations|2384270,2300435
+~ Settings|2510052,2507507
+~ Indicators|2504334,2504121
+~ Audible Warnings|2384272,2289373
+#Garage Door Opener
+Universal ~|2507491,2506925
+#USB Ports
+Locating the ~|2163073,2188019
+Playing Media Using the USB Port|2390571,2398076
+Charging a Device|2450533,2450534
+#Power Outlet - Vehicles With: 12V Power Outlet
+What Is the ~|2138464,2135349
+~ Precautions|2444594,2135350
+Locating the ~s|2492071,2226461
+#Power Outlet - Vehicles With: 110V Power Outlet
+What Is the ~|2490684,2135360
+~ Precautions|2490685,2187767
+~ Limitations|2490686,2177392
+Locating the ~s|2546028,2546029
+~ Indicators|2490688,2424734
+#Wireless Accessory Charger
+What Is the ~|2080002,2065214
+~ Precautions|2166686,2166650
+Locating the ~|2080003,2181978
+Charging a Wireless Device|2494224,2298647
+#Storage
+##Cup Holders
+Cup Holder Precautions|2127510,2091730
+##Glove Compartment
+Opening the Glove Compartment|2181439,2181440
+##Glasses Holder
+Locating the Glasses Holder|2127512,2065969
+#Starting and Powering Off
+~ Precautions|2415815,2415816
+Starting the Vehicle - Vehicles With: Phone as a Key|2425934,2425935
+Powering Off|2181869,2181877
+Restarting the Vehicle After Powering Off|2181870,2181878
+##Vehicle Power Down Timer
+What Is the Vehicle Power Down Timer|2415818,2252018
+How Does the Vehicle Power Down Timer Work|2415819,2252019
+Switching the Vehicle Power Down Timer On and Off|2415820,2386830
+Overriding the Vehicle Power Down Timer|2415821,2247395
+Accessing the Passive Key Backup Position|2444122,2444125
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2181873,2181880
+#High Voltage Battery
+What Is the ~|2177682,2067217
+~ Precautions|2177683,2136935
+Preserving Your ~|2522827,2522828
+Recycling and Disposing of the ~|2177685,2080783
+##~ – Troubleshooting
+~ – Warning Lamps|2427566,2427568
+~ – Information Messages|2497297,2494074
+#Charging Your Vehicle
+Charging Equipment Precautions|2361542,2361547
+Charging Equipment Overview|2361543,2361548
+Charging Equipment Indicators|2361544,2361549
+Locating the Charge Port|2361545,2361550
+Charge Port Indicators|2361546,2361551
+##AC Charging
+Charging at Home|2361574,2361577
+Charging in Public|2361575,2361578
+DC Charging|2361582,2361586
+Charge Coupler Manual Release|2361583,2361587
+Charging Settings|2498566,2498567
+Using Your Vehicle App and Charging|2361585,2361589
+##~ – Troubleshooting
+~ – Warning Lamps|2361624,2361627
+~ – Information Messages|2361625,2361628
+~ – Frequently Asked Questions|2361626,2361629
+#Electric Motor
+##Selector Positions
+~ Precautions|2416249,2416252
+Shifting Your Vehicle Into Gear|2416250,2416253
+Park (P)|2416229,2292999
+Reverse (R)|2416230,2293000
+Neutral (N)|2416231,2293001
+Drive (D)|2416232,2293002
+Selector Position Indicators|2416251,2416254
+Shifting Your Immobile Vehicle Out of Park (P)|2416239,2416242
+~ Audible Warnings|2416233,2304513
+##Roll-Away Protection
+How Does Roll-Away Protection Work|2445707,2445066
+Roll-Away Protection Limitations|2445708,2445067
+Switching the Roll-Away Protection On and Off|2445709,2445068
+#All-Wheel Drive
+How Does ~ Work|2136970,2136974
+~ Precautions|2238727,2238728
+~ Limitations|2136972,2177148
+##~ – Troubleshooting
+~ – Information Messages|2136984,2136991
+#Drive Mode Control
+What Is ~|2163414,2177400
+Selecting a Drive Mode|2311665,2311666
+##Drive Modes
+Engage - Vehicles Without: Active Dampers|2418385,2418396
+Unbridle - Vehicles Without: Active Dampers|2418388,2418399
+Whisper - Vehicles Without: Active Dampers|2418392,2418403
+##~ – Troubleshooting
+~ – Warning Lamps|2497227,2497232
+~ – Information Messages|2369851,2369794
+~ – Frequently Asked Questions|2497229,2497234
+#One Pedal Drive
+What is ~|2163042,2192433
+~ Precautions|2163043,2163047
+~ Limitations|2456291,2456292
+Switching ~ On and Off|2321951,2321952
+~ Indicators|2181429,2179641
+#Brakes
+Brake Precautions|2163104,2146681
+##Anti-Lock Braking System
+Anti-Lock Braking System Limitations|2163105,2146690
+Brake Over Accelerator|2227038,2227039
+Locating the Brake Fluid Reservoir|2136995,2137000
+Checking the Brake Fluid|2136996,2137001
+Brake Fluid Specification|2423626,2423598
+##~ – Troubleshooting
+~ – Warning Lamps|2163107,2146684
+~ – Frequently Asked Questions|2163108,2156167
+#Electric Parking Brake
+What Is the ~|2080038,2192431
+Applying the ~|2080039,2179888
+Applying the ~ in an Emergency|2080040,2065502
+Manually Releasing the ~|2080041,2065503
+Automatically Releasing the ~|2080042,2065504
+~ Audible Warning|2080043,2065505
+Releasing the ~ if the Vehicle Battery Has Run Out of Charge|2373770,2373771
+##~ – Troubleshooting
+~ – Warning Lamps|2080045,2065506
+~ – Information Messages|2369308,2304473
+#Reverse Brake Assist
+How Does ~ Work|2497526,2496009
+~ Precautions|2119775,2074859
+Switching ~ On and Off|2321933,2321934
+Overriding ~|2119777,2074861
+~ Indicators|2119778,2074862
+##~ – Troubleshooting
+~ – Information Messages|2375887,2370787
+~ – Frequently Asked Questions|2375888,2154543
+#Cross Traffic Braking
+What Is ~|2298768,2256744
+How Does ~ Work|2298769,2256745
+~ Precautions|2498263,2256746
+Switching ~ On and Off|2395224,2371601
+Overriding ~|2298772,2256748
+~ Indicators|2298773,2256749
+##~ – Troubleshooting
+~ – Information Messages|2298775,2256750
+~ – Frequently Asked Questions|2298776,2256751
+#Hill Start Assist
+What Is ~|2194074,2107543
+How Does ~ Work|2382915,2159841
+~ Precautions|2382916,2159842
+##~ – Troubleshooting
+~ – Information Messages|2492736,2107546
+#Auto Hold
+How Does ~ Work|2163388,2158423
+Switching ~ On and Off|2321937,2321938
+Using ~|2444930,2427795
+~ Indicators|2080052,2065535
+#Traction Control
+What Is ~|2163392,2065546
+How Does ~ Work|2163389,2163390
+Switching ~ On and Off|2419276,2419277
+##~ – Troubleshooting
+~ – Warning Lamps|2490871,2376842
+~ – Information Messages|2497156,2065550
+#Stability Control
+How Does ~ Work|2163393,2180024
+Switching ~ On and Off|2195990,2195991
+~ Indicator|2163395,2065561
+#Steering
+##Electric Power Steering
+How Does Electric Power Steering Work|2489225,2358290
+Electric Power Steering Precautions|2139056,2132338
+##~ – Troubleshooting
+~ – Information Messages|2482160,2482043
+#Parking Aids
+Parking Aid Precautions|2427792,2320596
+Switching Parking Aid On and Off|2375465,2305641
+##Rear Parking Aid
+What is the Rear Parking Aid|2366871,2188172
+Rear Parking Aid Limitations|2427793,2320602
+Locating the Rear Parking Aid Sensors|2139069,2162991
+Rear Parking Aid Audible Warnings|2139070,2122109
+##Front Parking Aid
+What is the Front Parking Aid|2139072,2122115
+Front Parking Aid Limitations|2139073,2122116
+Locating the Front Parking Aid Sensors|2139074,2162992
+Front Parking Aid Audible Warnings|2139075,2122118
+Parking Aid Indicators|2139077,2163834
+##~ – Troubleshooting
+~ – Information Messages|2420010,2313867
+#Rear View Camera
+What Is the ~|2121114,2095658
+~ Precautions|2121115,2153688
+Locating the ~|2313109,2291256
+~ Guidelines|2121117,2095661
+##~ Settings
+Zooming the ~ In and Out|2424105,2424106
+Switching ~ Delay On and Off|2321939,2321940
+#360 Degree Camera
+How Does the ~ Work|2165865,2165552
+~ Precautions|2121124,2163396
+Locating the ~s|2163397,2163398
+~ Guidelines|2320585,2320588
+##~ Settings
+Switching the ~ On and Off|2322093,2322102
+Switching the ~ View|2166010,2187763
+#Adaptive Cruise Control
+How Does ~ With Stop and Go Work|2166890,2157416
+~ Precautions|2166891,2181444
+~ Limitations|2502924,2502929
+Switching ~ On and Off|2424990,2401450
+~ Automatic Cancellation|2166893,2157418
+Setting the ~ Speed|2424992,2424993
+Setting the ~ Gap|2468453,2468454
+Canceling the Set Speed|2166896,2065639
+Resuming the Set Speed|2441262,2441263
+Overriding the Set Speed|2424991,2306433
+~ Indicators|2418883,2418884
+Switching From ~ to Cruise Control|2463239,2461499
+##Lane Centering
+How Does Lane Centering Work|2511757,2511758
+Lane Centering Precautions|2166922,2157464
+Lane Centering Requirements|2448849,2448851
+Lane Centering Limitations|2448850,2448852
+Switching Lane Centering On and Off|2498259,2498260
+Lane Centering Alerts|2448826,2448834
+Lane Centering Automatic Cancellation|2448827,2448835
+Lane Centering Manual Cancellation|2293011,2281778
+Lane Centering Indicators|2182357,2182340
+##Lane Centering – Troubleshooting
+Lane Centering – Information Messages|2443264,2443265
+##Predictive Speed Assist
+How Does Predictive Speed Assist Work|2310266,2309891
+Predictive Speed Assist Precautions|2310267,2309892
+Predictive Speed Assist Limitations|2310268,2309894
+Switching Predictive Speed Assist Mode On and Off|2463241,2461502
+Adjusting the Set Speed Tolerance|2463242,2461503
+Predictive Speed Assist Alerts|2310271,2309897
+Predictive Speed Assist Indicators|2310272,2310275
+##Predictive Speed Assist – Troubleshooting
+Predictive Speed Assist – Information Messages|2497483,2493777
+##~ – Troubleshooting
+~ – Information Messages - Vehicles With: Stop and Go|2421279,2417364
+#BlueCruise
+How Does ~ Work|2373554,2373555
+~ Precautions|2182050,2182049
+~ Requirements|2468455,2468456
+~ Limitations|2129404,2107669
+~ Settings|2493300,2472453
+Switching ~ On and Off|2497211,2497212
+~ Alerts|2448220,2448222
+~ Automatic Cancellation|2448221,2448223
+~ Indicators|2496898,2478585
+Lane Change Assist|2489512,2489514
+Automatic Lane Change|2493301,2493302
+In-Lane Repositioning|2489513,2489515
+~ – Information Messages|2494611,2494615
+#Lane Keeping System
+What Is the ~|2128164,2124141
+How Does the ~ Work|2128165,2124142
+~ Precautions|2128166,2124143
+~ Limitations|2128167,2124144
+Switching the ~ On and Off|2243455,2243456
+Switching the ~ Mode|2393702,2367988
+~ Settings|2387064,2387065
+##Alert Mode
+What Is Alert Mode|2128172,2124158
+How Does Alert Mode Work|2128173,2124159
+##Aid Mode
+What Is Aid Mode|2128176,2124164
+How Does Aid Mode Work|2128177,2124165
+##Alert and Aid Mode
+What Is Alert and Aid Mode|2128179,2124152
+How Does Alert and Aid Mode Work|2128180,2124153
+~ Indicators|2384254,2384255
+##Blind Spot Assist
+What Is Blind Spot Assist|2181521,2181525
+How Does Blind Spot Assist Work|2181522,2181526
+Blind Spot Assist Limitations|2334658,2258593
+Blind Spot Assist Indicators|2334659,2265854
+##~ – Troubleshooting
+~ – Information Messages|2128182,2124147
+~ – Frequently Asked Questions|2128183,2124148
+#Blind Spot Information System
+What Is ~|2128452,2126491
+How Does ~ Work|2128453,2126492
+~ Precautions|2128454,2126493
+~ Limitations|2128455,2126494
+~ Requirements|2128456,2126495
+Switching ~ On and Off|2393712,2386362
+Locating the ~ Sensors|2128458,2146709
+~ Indicators|2508974,2508975
+##~ – Troubleshooting
+~ – Information Messages|2128461,2177339
+#Exit Warning
+How Does ~ Work|2498581,2498565
+~ Precautions|2446451,2361397
+~ Limitations|2506929,2506932
+~ Indicators|2512206,2512207
+Switching ~ On and Off|2395359,2290497
+Locating the ~ Sensors|2395362,2395363
+##~ – Troubleshooting
+~ – Information Messages|2481855,2481856
+#Cross Traffic Alert
+What Is ~|2443254,2441498
+How Does ~ Work|2443255,2441499
+~ Precautions|2443256,2441500
+~ Limitations|2443257,2441501
+Switching ~ On and Off|2393713,2368028
+Locating the ~ Sensors|2128469,2146710
+~ Indicators|2443258,2441502
+##~ – Troubleshooting
+~ – Information Messages|2481839,2481840
+#Pre-Collision Assist
+What Is ~|2139125,2192434
+How Does ~ Work|2183177,2183136
+~ Precautions|2425304,2415198
+~ Limitations|2425305,2358687
+Switching ~ On and Off|2448224,2194899
+Locating the ~ Sensors|2425309,2425310
+##Forward Collision Warning
+What is Forward Collision Warning|2425307,2416140
+Adjusting the Sensitivity of Forward Collision Warning|2425308,2422005
+##Automatic Emergency Braking
+What Is Automatic Emergency Braking|2185121,2185067
+Switching Automatic Emergency Braking On and Off|2393736,2368030
+##Evasive Steering Assist
+What Is Evasive Steering Assist|2235563,2233964
+Evasive Steering Assist Limitations|2235564,2233965
+Switching Evasive Steering Assist On and Off|2393737,2368031
+##~ – Troubleshooting
+~ – Warning Lamps|2139156,2128684
+~ – Information Messages|2139157,2128685
+~ – Frequently Asked Questions|2139158,2128686
+#Driver Alert
+What Is ~|2139091,2128698
+How Does ~ Work|2421359,2359516
+~ Precautions|2139093,2128700
+~ Limitations|2139094,2128701
+Switching ~ On and Off|2393733,2386381
+~ Indicators|2415813,2415814
+##~ – Troubleshooting
+~ – Information Messages|2481841,2481117
+#Load Carrying
+~ Precautions|2471773,2466020
+Locating the Safety Compliance Certification Labels|2418519,2416121
+What Is the Gross Axle Weight Rating|2139310,2135391
+What Is the Gross Vehicle Weight Rating|2139311,2135392
+What Is the Gross Combined Weight Rating|2177921,2177924
+Calculating Payload|2177922,2177925
+Calculating the Load Limit|2139315,2135396
+#Luggage Compartment
+~ Precautions|2516477,2516482
+##Opening the Frunk
+Opening the Frunk from Inside Your Vehicle|2293016,2293022
+Opening the Frunk from Outside Your Vehicle|2293017,2293023
+Opening the Frunk Using the Remote Control|2293027,2281577
+##Closing the Frunk
+Closing the Frunk from Outside Your Vehicle|2293018,2293024
+Using the Frunk Emergency Release|2293019,2293025
+Installing and Removing the ~ Cover|2243149,2243155
+Adjusting the ~ Load Floor|2187157,2187158
+##~ Anchor Points
+Locating the ~ Anchor Points|2139322,2139328
+##~ – Troubleshooting
+~ – Warning Lamps|2293021,2293026
+#Towing a Trailer
+~ Precautions|2148365,2148368
+#Driving Hints
+Driving in Cold Weather|2373048,2356954
+Driving Through Mud and Water|2373049,2356955
+Driving on Hilly or Sloping Terrain|2373050,2356956
+Driving In Sand|2373051,2356957
+Driving Through Shallow Water|2373052,2384818
+##Electric Vehicle
+Maximizing Your Driving Range|2477160,2477161
+Floor Mats|2373053,1448653
+#Crash and Breakdown Information
+Roadside Assistance|2359110,2358748
+High Voltage Battery Vehicle Precautions|2340030,2157153
+Switching the Hazard Flashers On and Off|2138489,2138502
+##Jump Starting the Vehicle
+Jump Starting Precautions|2138490,2138503
+Preparing the Vehicle|2138491,2138504
+Jump Starting the Vehicle|2138492,2138505
+##Post-Crash Alert System
+What Is the Post-Crash Alert System|2163399,2126566
+How Does the Post-Crash Alert System Work|2497658,2467259
+Switching the Post-Crash Alert System Off|2163402,2126567
+Post-Collision Braking|2349251,2343399
+##Automatic Crash Shutoff
+What Is Automatic Crash Shutoff|2497756,2497757
+##Recovery Towing
+Accessing the Front Towing Point|2138497,2138510
+Locating the Towing Eye|2138499,2138512
+Installing the Towing Eye|2138500,2138513
+Transporting the Vehicle|2455435,2455436
+#Towing Your Vehicle
+~ Precautions|2137099,2134345
+Recreationally ~|2172683,2173870
+Emergency Towing|2497760,2497763
+#Fuses
+Fuse Precautions|2137105,2131800
+Under Hood Fuse Box|2498363,2498366
+Battery Fuse Box|2498364,2498367
+Body Control Module Fuse Box|2498365,2498368
+Identifying Fuse Types|2137106,2131819
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2137108,2131801
+#Maintenance
+~ Precautions|2139350,2139352
+Opening and Closing the Hood|2181952,2181953
+Under Hood Overview|2426158,2426161
+##Coolant
+Checking the Coolant Level|2425480,2425484
+Adding Coolant|2425481,2425485
+Changing the Coolant|2425482,2241236
+Cooling System Capacity and Specification|2425483,2425486
+##12V Battery
+Changing the 12V Battery|2187183,2187185
+Charging the 12V Battery|2187184,2187186
+##12V Battery – Troubleshooting
+12V Battery – Warning Lamps|2187160,2187163
+12V Battery – Information Messages|2481859,2481639
+Adjusting the Headlamps|2080264,2080277
+##Exterior Bulbs
+Exterior Bulb Specification Chart|2139355,2139356
+##Interior Bulbs
+Interior Bulb Specification Chart|2139377,2139378
+#Vehicle Specifications
+Motorcraft Parts|2424140,2423904
+#Vehicle Care
+General Information|2080282,2066160
+Cleaning Products|2321122,2321123
+##Cleaning the Exterior
+Cleaning the Exterior Precautions|2307800,2307799
+Cleaning Headlamps and Rear Lamps|2137018,2130614
+Cleaning Windows and Wiper Blades|2384786,2384787
+Cleaning Chrome, Aluminium or Stainless Steel|2137020,2130616
+Cleaning Wheels|2137021,2130617
+Cleaning Stripes or Graphics|2137023,2130619
+Cleaning Camera Lenses and Sensors|2137024,2130620
+Cleaning the Underbody|2195918,2175469
+##Cleaning the Interior
+Cleaning the Instrument Panel|2137025,2130631
+Cleaning Plastic|2137026,2130632
+Cleaning Displays and Screens|2137027,2130633
+Cleaning Fabric|2298777,2229090
+Cleaning Vinyl|2298779,2229092
+Cleaning Carpets and Floor Mats|2137030,2130636
+Cleaning Seatbelts|2137031,2130637
+Cleaning Storage Compartments|2137032,2130638
+Repairing Minor Paint Damage|2080290,2066170
+Waxing Your Vehicle|2298780,2154650
+#Body Styling Kits
+Body Styling Kit Precautions|2137035,2130788
+#Storing Your Vehicle
+Preparing Your Vehicle for Storage|2137037,2497316
+Removing Your Vehicle From Storage|2137038,2137040
+#Wheel and Tire Information
+Locating the Tire label|2137042,2137072
+Department of Transportation Uniform Tire Quality Grades|2137044,2137074
+Information on the Tire Sidewall|2137045,2137075
+Glossary of Tire Terminology|2137046,2137076
+Tire Replacement Requirements|2253899,2253900
+Using Summer Tires|2163403,2163405
+Using Winter Tires|2166012,2166013
+Using Snow Chains|2163404,2163406
+#Tire Care
+Checking the Tire Pressures|2163407,2130167
+Inflating the Tires|2163408,2130168
+Inspecting the Tire for Wear|2163409,2130169
+Inspecting the Tire for Damage|2163410,2130170
+Inspecting the Wheel Valve Stems|2163411,2130171
+Tire Rotation|2163412,2130172
+#Tire Sealant and Inflator Kit
+What Is the ~|2137058,2137086
+~ Precautions|2137059,2137087
+Locating the ~|2137060,2137088
+~ Components|2332939,2332945
+Using the ~|2497118,2461005
+#Tire Pressure Monitoring System
+What Is the ~|2177570,2148744
+~ Overview|2166014,2164167
+~ Precautions|2177571,2148745
+~ Limitations|2163417,2130175
+Viewing the Tire Pressures|2137067,2546872
+##~ – Troubleshooting
+~ – Warning Lamps|2163418,2130178
+~ – Information Messages|2163419,2130179
+#Changing a Road Wheel
+Changing a Flat Tire|2425028,2425029
+Wheel Nuts|2163422,2163424
+#Vehicle Identification
+##Vehicle Identification Number
+Locating the Vehicle Identification Number|2080322,2066238
+Vehicle Identification Number Overview|2080323,2066239
+Installing the Vehicle Identification Card|2235490,2235491
+#Connected Vehicle
+What Is a ~|2415850,2154109
+~ Requirements|2137653,2177120
+~ Limitations|2137654,2111105
+##Connecting the Vehicle to a Mobile Network
+What Is the Modem|2137656,2111106
+Enabling and Disabling the Modem|2321966,2321977
+Connecting the Ford App to the Modem|2508944,2508452
+Connecting the Vehicle to a Wi-Fi Network|2321967,2321978
+~ Settings|2382253,2376449
+##~ – Troubleshooting
+~ – Frequently Asked Questions|2500550,2499609
+#Vehicle Hotspot
+~|2465877,2465878
+#Audio System
+~ Precautions|2136559,2120990
+Switching the Audio Unit On and Off|2163083,2120992
+Selecting the Audio Source|2136575,2136584
+Media Control Buttons|2385300,2385301
+Adjusting the Volume|2163086,2164143
+Setting a Memory Preset|2136562,2120998
+Muting the Audio|2163087,2208742
+Adjusting the Sound Settings|2321970,2321981
+Setting the Clock and Date|2321971,2321982
+##AM/FM Radio
+AM/FM Radio Limitations|2136566,2135457
+Selecting an AM/FM Radio Station|2494653,2416281
+##Digital Radio
+What Is Digital Radio|2136567,2121005
+How Does Digital Radio Work|2136568,2135454
+Digital Radio Limitations|2136569,2121006
+Switching Digital Radio Reception On and Off|2321997,2321999
+Digital Radio Indicators|2136570,2135455
+##Satellite Radio
+What Is Satellite Radio|2136571,2121014
+Satellite Radio Limitations|2136572,2121015
+Locating the Satellite Radio Identification Number|2136595,2136600
+Selecting a Channel|2481887,2382585
+Satellite Radio Settings|2163095,2121017
+##~ – Troubleshooting
+~ – Information Messages|2182112,2182113
+#Center Display
+~ Overview|2358386,2358301
+Status Bar|2386382,2385330
+Settings|2386383,2385326
+Driver Assistance Menu|2462563,2461470
+Rebooting the ~|2358389,2345874
+#Voice Interaction
+##Ford Assistant
+Using Ford Assistant|2533142,2531585
+Ford Assistant Settings|2313829,2322002
+Ford Assistant – Frequently Asked Questions|2313830,2311073
+#Alexa Built-In
+What is ~|2293031,2281877
+~ Requirements|2293032,2281878
+Signing In to Your Account|2322003,2322005
+Using ~|2293034,2281881
+~ Settings|2322004,2322006
+#Phone
+~ Precautions|2139445,2119694
+Connecting Your ~|2322007,2322008
+~ Menu|2139447,2166638
+Making and Receiving a ~ Call|2481872,2481188
+Sending and Receiving a Text Message|2481873,2481189
+Switching Text Message Notification On and Off|2482731,2241526
+Enabling Apps on a Mobile Device|2374967,2373817
+Switching Apple CarPlay On and Off|2374968,2373818
+Switching Android Auto™ On and Off|2374969,2373819
+#Bluetooth®
+Connecting a ~ Device|2390624,2398074
+Playing Media Using ~|2390625,2398075
+#Personal Profiles
+How Do ~ Work|2323930,2301858
+Enabling or Disabling ~|2496321,2496015
+Creating a Personal Profile|2496322,2496016
+Linking or Unlinking a Personal Profile|2496323,2496017
+Selecting a Personal Profile|2496324,2496018
+Deleting a Personal Profile|2496325,2496019
+#Navigation
+Connected ~|2310022,2309871
+Accessing ~|2322023,2322024
+~ Map Updates|2167174,2167900
+##Adjusting the Map
+Zooming the Map In and Out|2167180,2164185
+Changing the Format of the Map|2167181,2167901
+##Live Traffic
+What Is Live Traffic|2167183,2164190
+Switching Live Traffic On and Off|2167184,2167902
+##Setting a Destination
+Setting a Destination Using the Text Entry Screen|2167186,2167903
+Setting a Destination Using the Map Screen|2167187,2167904
+Setting a Destination Using a Predictive Destination|2167188,2167905
+Setting a Destination Using a Recent Destination|2167189,2167906
+Setting a Destination Using a Saved Destination|2243444,2236196
+Setting a Destination Using a Point of Interest|2167191,2167908
+##Waypoints
+Adding a Waypoint|2167193,2167909
+Editing Waypoints|2167194,2167910
+##Route Guidance
+Adjusting the Guidance Prompt Volume|2183266,2164208
+Repeating an Instruction|2183267,2164209
+Canceling Route Guidance|2531619,2164211
+#Vehicle Software Updates
+~|2315403,2315101
+Software Update Settings|2322025,2322026
+Software Update Indicators|2315405,2315104
+#Vehicle System Reset
+Performing a System Reset|2483410,2481084
+#Accessories
+~|2110888,2005783
+#Ford Protect
+What Is ~|2308495,2308496
+#Scheduled Maintenance
+General Maintenance Information|2080357,2080362
+~|2427263,2427264
+#Customer Information
+Rollover Warning|2190044,2189232
+Getting the Services You Need|2495378,2494718
+In California (U.S. Only)|2495379,2494720
+The Better Business Bureau Auto Line Program|2139462,2128546
+The Mediation and Arbitration Program|2139463,2128547
+Getting Assistance Outside the U.S. and Canada|2495380,2494722
+Reporting Safety Defects in the United States|2139465,2128549
+Reporting Safety Defects in Canada|2139466,2177125
+Third Party Software Copyright Acknowledgment|2327173,2208988
+Radio Frequency Certification Labels|2488529,2399223
+Perchlorate|2139470,2128532
+Replacement Parts Recommendation|2139471,2128533
+Mobile Communications Equipment|2139472,2128534
+Federal Highway Administration Regulation|2139473,2128552
+End User License Agreement|2443695,2443671
+Export Unique Options|2190045,2189233
+Warranty Information|2494065,2493764
+#Appendices
+Electromagnetic Compatibility|2397184,1871100</script>
+<script id="outline" type="text/plain"># Charging and range
+Charging at home and on the road = Charging Your Vehicle
+Battery care = High Voltage Battery
+Getting more range = Driving Hints
+# Driving
+Starting, stopping and shifting = Starting and Powering Off; Electric Motor
+Drive modes and one-pedal driving = Drive Mode Control; One Pedal Drive; All-Wheel Drive
+Brakes, parking brake and hold = Brakes; Electric Parking Brake; Auto Hold; Hill Start Assist
+Grip and steering = Traction Control; Stability Control; Steering
+# Driver assistance
+Cruise control, BlueCruise and lane keeping = Adaptive Cruise Control; BlueCruise; Lane Keeping System; Driver Alert
+Collision and blind spot warnings = Pre-Collision Assist; Blind Spot Information System; Cross Traffic Alert; Cross Traffic Braking; Exit Warning
+Parking and cameras = Parking Aids; Reverse Brake Assist; Rear View Camera; 360 Degree Camera
+# Keys and entry
+Remotes and phone key = Keys and Remote Controls; Phone as a Key
+Locking and unlocking = Doors and Locks; Keyless Entry; Keyless Entry Keypad; Walk Away Lock
+Remote start and easy entry = Remote Start; Easy Entry and Exit
+Alarm and garage door = Security; Garage Door Opener
+# Cabin and controls
+Heating, cooling and air = Climate Control; Interior Air Quality
+Seats and steering wheel = Front Seats; Rear Seats; Steering Wheel
+Windows, mirrors and wipers = Windows; Interior Mirror; Exterior Mirrors; Wipers and Washers
+Lights = Exterior Lighting; Interior Lighting
+Power outlets and storage = USB Ports; Wireless Accessory Charger; Power Outlet (12V); Power Outlet (110V); Storage
+# Screens and phone
+Center screen and driver display = Center Display; Instrument Cluster; Instrument Cluster Display; Trip Computer
+Phone, CarPlay and Android Auto = Phone; Bluetooth®
+Navigation = Navigation
+Audio and voice = Audio System; Voice Interaction; Alexa Built-In
+Profiles, Wi-Fi and updates = Personal Profiles; Connected Vehicle; Vehicle Hotspot; Vehicle Software Updates; Vehicle System Reset
+# Cargo and towing
+Trunk and frunk = Luggage Compartment
+Loads and trailers = Load Carrying; Towing a Trailer
+# Safety
+Child seats = Child Safety
+Seatbelts and airbags = Seatbelts; Airbags; Personal Safety System™
+Alerts and emergency calls = Rear Occupant Alert System; Pedestrian Alert System; 911 Assist
+# Breakdowns
+Crash, jump start and roadside help = Crash and Breakdown Information
+Flat tire = Changing a Road Wheel; Tire Sealant and Inflator Kit
+Being towed = Towing Your Vehicle
+Fuses = Fuses
+# Care and tires
+Service and fluids = Scheduled Maintenance; Maintenance; Vehicle Specifications
+Tires and pressure = Tire Care; Tire Pressure Monitoring System; Wheel and Tire Information
+Cleaning, storage and accessories = Vehicle Care; Storing Your Vehicle; Body Styling Kits; Accessories
+# Reference
+Symbols and overview = Visual Search; Symbols Glossary; Vehicle Identification
+Help, warranty and legal = Contacting Us; Introduction; Data Privacy; Environment; Ford Protect; Customer Information; Appendices</script>
+<!-- Guide text. "= Section" starts a section named in the outline, "+ Heading" a subheading, "- " a bullet, "! " a warning bullet. -->
+<script id="guide" type="text/plain">= Charging at home and on the road
++ Plug in at home
+- Shift into park. The car won’t charge in any other gear, and it won’t leave park until the cord is out.
+- Press and release the center right edge of the charge port door, on the front left of the car.
+- Push the plug end into the control box until it clicks and sits flush, then plug it into the wall.
+- Plug the coupler into the car last. Listen for the click and wait for the light ring, which can take a moment.
+- Charging runs to 100% unless you have set a limit or schedule for that location.
+- To stop: press the latch, pull the coupler from the car, then unplug the wall end. Never pull the wall plug or control box connector while charging.
+- A hum or fan noise while charging is normal. The car is cooling the battery.
++ The cord that came with the car
+- It lives under the rear load floor and is about 20 ft long, with a 120V plug (NEMA 5-15) and a 240V plug (NEMA 14-50). Maximum is 32 amps.
+- Use a dedicated, grounded circuit. A shared one can trip the breaker, and the cord refuses to charge without a ground.
+- Support the control box on its wall bracket so it doesn’t hang from the outlet.
+- After an error clears, charging restarts by itself. After a ground fault it waits 15 minutes, and gives up after four tries.
+! No extension cords, surge protectors, timers or plug adapters.
+! Don’t use an outlet that is wet or under snow, or charge from one in an electrical storm. Don’t use damaged equipment, and never open it.
+! Use the cord only between -22°F and 122°F, at least 18 in off the floor, on a circuit protected at 40 amps or less.
++ Lights on the cord
+- Blue pulsing: charging. Blue steady: powered, not charging right now.
+- All off: no power. Check the breaker, outlet and connector.
+- Amber with blue pulsing: slowed because something is hot. Steady amber points to the cord, blinking amber to the plug or outlet.
+- Amber alone: fault. Reseat the connector, move somewhere cooler, or try another outlet.
+- Red steady: fault inside the cord. Red blinking: fault inside the connector. Try the other connector.
+! Red pulsing means current is leaking. Switch off the breaker and stop using the cord.
++ Lights on the car
+- Five zones, 20% each. The pulsing zone is the one filling now.
+- White: plugging in or unplugging. Blue: charging, or waiting to.
+- Solid amber: fault in the car. Unplug and plug in again. Flashing amber: fault in the station, cord or supply.
++ DC fast charging
+- Open the extra dust cap to expose the lower pins, plug in, then follow the station’s directions.
+- Stop at 80% for battery health, or go to 100% for the longest next leg. Charging slows a lot above 80%.
+- Below 50°F charging takes longer. Turn cabin heat down or off for the first 10 to 15 minutes to help the battery warm up.
+- To finish, press the unlock button on the light ring and remove the coupler. If it’s locked, bring the remote close or unlock all the doors. The touchscreen can unlock it too.
++ Public stations
+- Find stations, prices, power and live availability on the touchscreen or in the Ford app.
+- BlueOval Charge Network: start and pay in the Ford app. At Plug & Charge stations, charging starts when you plug in. Elsewhere, follow the station.
+- Tesla-style (NACS) plugs need an adapter.
++ Using the NACS adapter
+- For DC fast chargers only. Not for home wall connectors, destination chargers or any AC charging.
+- Join the station handle to the adapter first, then plug both into the car as one piece.
+- To remove: stop charging, press the unlock button on the light ring, press the button on top of the adapter to free it from the car, then the rear button to free the handle.
+- Won’t start? Check that the station accepts CCS1 cars, then reseat both ends.
+! Rated for 500 amps and 1,000 volts. Don’t use it on a charger that can exceed that, when it’s damaged, or in the wet.
++ Coupler stuck in the car
+- First try unlocking all doors, the light-ring button and the touchscreen.
+- Still stuck: switch the car off, open the hood and remove the inner frunk covers.
+- Pull the low-voltage service disconnect to off.
+- Find the pull ring in the gap between the hood and windshield, and pull it straight toward the center of the car.
+- Remove the coupler, lay the cord flat, push the disconnect back on and refit the covers.
+! Never use a tool to force a locked coupler. If it won’t release, call roadside assistance.
++ Schedules and limits
+- Open Charge Settings from the app launcher, or use the Ford app.
+- Target charge: drag the slider. Daily and Trip marks show suggested levels.
+- Preferred charge times: one window for weekdays and one for weekends, saved per location. Charge there for a few minutes before saving it.
+- Departure times: up to two a day. The car warms or cools the cabin and battery to be ready.
+- Being charged by your departure time wins, so the car may charge outside your cheap hours to make it.
+- AC rate, under Advanced, limits the current. None of these settings apply to DC fast charging.
++ What the charge screen is telling you
+- “Charger providing less power”: the station is the limit, so another one may be faster.
+- “Slow charging to avoid overheating” and “Warming battery for fast charging”: the car is protecting the battery.
+- “Charge station not detected”: plugged in, but no power is arriving.
+- “Vehicle charging fault”: unplug and replug. If it returns, see an EV-certified dealer.
+- “Charge Station Fault”: check the cord, station or electrical supply.
+- “Plug in to Maintain 12V Battery”: the main battery is too low to look after the 12V one. Charge now.
+- “Is vehicle plugged in?”: confirm the cord is out before you start the car.
+= Battery care
++ Which battery do you have?
+- Check the eighth digit of the VIN. A 4 or 5 means lithium iron phosphate (LFP), the standard range pack. Anything else means nickel cobalt manganese (NCM), the extended range pack.
++ Everyday charging
+- LFP: set the limit to 100%, and charge fully at least once a month to keep the range estimate accurate.
+- NCM: set the limit to 90% for daily use, and start charging 2 to 3 hours after you park so the battery can cool.
+- Use AC charging when you can. Frequent DC fast charging can shorten battery life, more so on the standard range pack.
+- Recharge as soon as possible if you reach 0%. At low charge the car may switch off accessories.
++ Parking and storage
+- 32 to 113°F is ideal. Near or below freezing, keep the car plugged in.
+- Storing for more than 30 days: drive down to about 50% and set a charge limit.
++ Battery health
+- Charge Settings, then Advanced, shows the battery’s capacity as a percentage of new. A slow decline is normal.
++ Warning lights
+- Battery symbol: blue is normal, amber is low, red is empty.
+- Limited performance: the battery is too cold or too hot. Drive gently and keep the car plugged in when parked.
+- Powertrain service light: have it checked soon.
+- Stop safely light: an electrical part needs service, or a failure is shutting the car down or limiting it.
+! “Stop safely now. Exit vehicle in safe area”: pull over, get out, stay out and call for emergency help.
+! Never touch orange cables or parts. Only an authorized EV technician should service the battery. Recycle it under local rules.
+= Getting more range
++ Range tips
+- Warm or cool the cabin before you leave, while still plugged in. Unplugged, it uses battery power.
+- Use the heated seats and wheel, with a modest cabin temperature and fan speed.
+- Drive smoothly. High speeds and hard driving cut range. The trip app shows your driving scores.
+- Park under cover when you can, and plug in near or below freezing.
++ Snow and ice
+- Go slower, leave more room and use the accelerator gently. Hold steady pressure on the brake and don’t pump it.
+- If the car slides, steer in the direction of the slide.
+- All-wheel drive helps you get moving. It doesn’t help you stop.
+- Clear snow from the roof, hood, windows, mirrors and wipers. Fit winter tires, and carry a 12V jump box, blanket, scraper and gloves.
+- Some systems may be affected below about -13°F.
++ Mud, sand and hills
+- Stuck? Rock the car gently between drive and reverse, stopping between shifts.
+- Keep speed steady in sand, and avoid long stretches of deep sand, which can overheat the system.
+- Clean mud off the tires and driveshafts afterward.
+- Drive straight up or down slopes and don’t turn on them. Never coast downhill in neutral.
++ Standing water
+- Check the depth first. Don’t enter water above the bottom of the front rocker panel.
+- Drive very slowly without stopping. Afterward, press the brake to dry it and check the steering, horn and lights.
+! Never try to cross deep or flowing water.
++ Floor mats
+! Use mats made for the car, clip both retention points on the driver’s side, and never stack mats. A loose mat can trap the pedals.
+= Starting, stopping and shifting
++ Start the car
+- Unplug the charge cord, have a key inside, press the brake fully and press the start button. A green indicator means ready to drive.
+- No key? Use a backup start passcode or valet mode.
+- Key not detected: lift the armrest, slide the console tray back, put the remote in the backup slot, then brake and start.
+- A remote left in the locked car is disabled. Press its unlock button to wake it.
+- Still nothing? The remote battery or the 12V battery may be flat. A low main battery can drain the 12V one.
++ Switch it off
+- When stopped, press the start button without touching the brake.
+- You can restart within 10 seconds even if the key isn’t detected.
+- If parked and left on, the car shuts itself down after a 30-second countdown. Press a pedal or OK to cancel. Turn the timer off under Settings, Vehicle, for the current drive only.
+! Switching off while moving cuts brake and steering help. In an emergency, press start three times within two seconds or hold it for a second, shift to neutral, and brake to a stop.
++ Shift gears
+- The selector is on the steering column. Hold the brake first.
+- One step up or down: neutral. Two up: reverse. Two down: drive. Press the P button for park.
+- Won’t leave park? Check for a plugged-in cord, a missing key, a flat 12V battery or a blown fuse.
+- If you open the driver’s door without being in park, a tone sounds.
+! Shift into park or reverse only when stopped. Don’t press both pedals together, which limits power.
++ Roll-away protection
+- When stopped, the car shifts to park by itself if you switch off, or if the driver’s door is open and your belt is undone.
+- It may miss this if you leave park with the belt undone and the door already open.
++ Car wash, or letting the car roll
+- Staying in the car: shift to neutral and leave the power on.
+- Leaving the car: stop with the power on, hold the brake, shift to neutral, then to neutral again within a few seconds. Wait for the message, release the brake and switch off.
+- To undo it, press the brake and shift to park.
+! The car can now roll freely, and it must not be towed like this.
++ Get out of park after a fault
+- Set the parking brake, and power on without touching the brake pedal.
+- Hold both pedals down fully, shift to neutral twice, then press start. Finish within 15 seconds.
+- Wait for the message, release the pedals, then release the parking brake. The car may return to park after 30 minutes.
+- Needs 12V power. Use an external supply if the battery is flat.
+= Drive modes and one-pedal driving
++ Drive modes
+- Change them under Settings, Controls. Most changes work while driving.
+- Engage: the everyday balance.
+- Whisper: gentle response and a quiet cabin. Best for slippery roads.
+- Unbridle: sharper response, sportier steering, stronger slowing when you lift off.
+- A fault puts the car in Engage. If “Drive mode not available” returns at the next start, have it checked.
+- Some modes reduce traction and stability control, and a light tells you so.
++ One-pedal drive
+- Turn on 1-Pedal Drive under Settings, Controls. Ease off to slow down, or lift off fully to stop.
+- Not available with cruise control or with stability control off. The same goes for Unbridle Extend on the GT and RallySport on the Rally.
+- Steep hills and heavy loads weaken it.
+! It doesn’t brake for traffic. Be ready to use the brake pedal.
++ All-wheel drive
+- Power shifts between front and rear automatically. Keep all four tires matched, since mixed sizes can cause damage.
+- “AWD temporarily disabled”: it’s cooling down and will come back.
+- “AWD Off” or “AWD fault”: have it checked if it stays on.
+= Brakes, parking brake and hold
++ Brakes
+- If the pedal pulses in a hard stop, that’s the anti-lock system. Keep pressing.
+- After a car wash or deep water, press the brake gently a few times to dry it.
+- Occasional noise is normal. Constant grinding or squealing may mean worn linings.
+! Accelerator stuck? Press the brake firmly and steadily until you stop, shift to park, switch off and set the parking brake.
++ Brake fluid
+- Check on level ground that it sits between MIN and MAX.
+- Use only DOT 4 Low Viscosity fluid (WSS-M6C65-A2 or ISO 4925 Class 6) from a sealed container. Keep it off skin and out of eyes.
++ Parking brake
+- Pull the console switch up to set it, even with the car off.
+- To release, hold the brake pedal and push the switch down. It also releases when you close the door, shift into gear and pull away.
+- It may set itself when you shift into park, especially on a slope.
+- Emergency stop: pull the switch up and hold it. Let go to stop braking.
+- It won’t work with a flat 12V battery. Jump start first.
++ Auto hold
+- Turn it on under Settings, Driver Assistance, with the driver’s door closed. The car remembers your choice.
+- Stop fully and the brakes stay on when you lift your foot. Press the accelerator to go.
+! It doesn’t replace the parking brake. Stay in the car while it’s holding.
++ Hill start assist
+- Holds the car for a few seconds on a slope while you move from brake to accelerator. Nothing to switch on.
++ Lights and messages
+- ABS light: normal brakes still work, but without anti-lock. Have it checked.
+- Red brake light while moving: release the parking brake. If it stays on, brake fluid is low or there is a fault.
+- Yellow parking brake light, or a tone after release: parking brake fault.
+- “Park Brake Use Switch to Release”: it can’t release by itself, so use the switch.
+- “Park Brake Malfunction Service Now” or “Limited Function”: have it checked as soon as possible.
+! Driving with a brake warning light on is dangerous. Stopping can take much longer.
+= Grip and steering
++ Traction and stability control
+- Both switch on every time you start. A flashing light means they are working to keep grip.
+- Button left of the wheel: press once to turn off traction control, which can help when stuck in snow or mud.
+- Hold the button for 5 seconds to turn off stability control. Press again to bring everything back.
+- A light that stays on when you haven’t switched anything off means a fault. So does “Service AdvanceTrac”.
+! Turning them off raises the risk of losing control. Changes to tires, suspension, brakes or roof racks can also weaken them.
++ Steering
+- Power assist is electric, so there is no fluid to check. If it fails you can still steer, with more effort.
+- Heavy steering after lots of continuous turning is the system cooling down.
+- Pulling to one side? Check tire pressure, tire wear, suspension and alignment.
+- “Steering loss. Stop safely”: pull over and have it checked.
+- For other steering faults: stop, switch off for at least 10 seconds and restart. If the message returns, have it checked soon.
+= Cruise control, BlueCruise and lane keeping
++ Which one is doing what
+- Adaptive cruise: holds your speed and a gap to the car ahead, down to a full stop.
+- Lane centering: adaptive cruise plus steering. Hands stay on the wheel.
+- BlueCruise: lane centering that lets you take your hands off on mapped highways, called blue zones. Needs an active plan.
+- Lane keeping: a nudge or a buzz if you drift out of your lane. Works without cruise control.
+- Every switch below starts from the driver assistance menu on the center screen.
+! None of these replace you. They can brake late, miss stopped or slow vehicles, and don’t see pedestrians or objects in the road. Keep your eyes on the road at all times.
++ Adaptive cruise control
+- Turn it on with the cruise button on the steering wheel. It sets your current speed, or 15 mph if you’re slower.
+- Below 15 mph it only starts when there’s a vehicle ahead. From a stop, hold the brake and press the toggle.
+- Toggle up or down: tap for small steps, hold for big ones.
+- Gap button: four distances. The closest feels sporty and the farthest is gentlest.
+- Cancel with the button or a tap on the brake. Your speed is kept, and resume brings it back. Turning the system off clears it.
+- The accelerator overrides it. The car won’t brake for you while you press it.
+- Gray icon: on but waiting. Blue icon: active.
++ In stop-and-go traffic
+- After a stop of a few seconds, the car moves off by itself. After longer, press resume or the accelerator.
+- With an active BlueCruise plan it can move off by itself for up to about 3 minutes, if you’re watching the road.
+- After about 3 minutes stopped, it cancels and sets the parking brake.
++ Normal cruise control
+- Under Cruise Control, choose Normal Cruise Control. It holds a speed only.
+! Normal cruise won’t slow for traffic ahead.
++ Speed limits and curves (Predictive Speed Assist)
+- Adjusts your set speed to speed limits, and slows for curves and exits.
+- Turn it on under Cruise Control, Adaptive Cruise Control. Tolerance sets how far from the limit it drives.
+- It can miss signs or use old map data, and it doesn’t handle stop signs, traffic lights or speed bumps.
++ Lane centering
+- Enable it under Cruise Control, Adaptive Cruise Control. Then use the button on the steering wheel.
+- Needs cruise set, your seatbelt on, hands on the wheel, both lane lines visible and automatic emergency braking on.
+- Green: steering. Gray: waiting. Amber with a tone: it has just cancelled, so take over.
+- Ignore the warnings and the car taps the brakes, turns on the hazards and stops in its lane.
+- “Lane Centering not available”: stop, shift to park, switch off and restart.
++ BlueCruise
+- You need an active plan, the modem on, BlueCruise enabled, adaptive cruise on, automatic emergency braking on, seatbelt fastened and both lane lines visible.
+- Start it with the cruise button, or when the prompt appears. Turn prompts on under Activation Prompts.
+- Wheel icon without hands: you may let go. Wheel icon with hands: hold the wheel.
+- The brake cancels it. A turn signal or steering pauses it. It’s always off when you start the car.
+- A camera watches your eyes. Raise the seat or lower the wheel so it can see you, and avoid masks, hats and dark or infrared-blocking sunglasses.
+- Ignore the alerts and the car brakes in pulses, turns on the hazards and stops in its lane. Repeated alerts lock it out until the next start.
+! Keep watching the road and be ready to steer. Don’t use it when towing, or in construction zones or confusing traffic.
++ Lane changes with BlueCruise
+- Lane Change Assist: above 40 mph, check it’s clear, then tap or latch the turn signal. “Lane busy” means it won’t go.
+- Automatic Lane Change: passes slower cars on the left and moves back right by itself. Hold the wheel or signal the other way to stop it. It may enter a carpool lane, so know the rules.
+- In-Lane Repositioning: shifts slightly away from vehicles beside you.
++ Lane keeping
+- Always on at start, and works above 40 mph with at least one lane line or road edge visible.
+- Press the steering wheel button to turn it on, and press twice to turn it off.
+- Modes under Lane-Keeping System: Alert vibrates the wheel, Aid steers gently, Alert + Aid does both. You can set the vibration strength.
+- Gray lines: not available. Green: ready. Yellow: just steered. Red: just warned.
+- Aid modes also steer you away from a vehicle in your blind spot.
+- Gray when you can see the lines? Common causes are low speed, sun glare, a dirty windshield, faded lines, standing water or tight curves.
++ Driver Alert
+- Suggests a rest if your lane position gets worse, above about 40 mph. With the driver camera, it also warns if you look away.
+- Reset it by switching the car, or the feature, off and on.
+! Take breaks before you feel tired. Don’t wait for the warning.
++ Sensor messages
+- The camera is behind the interior mirror and the radar is behind the lower grille. Keep both clean, with no badges, paint films or add-on lights in front.
+- “Sensor blocked”: clear dirt, ice or water. On empty roads it can be a false alarm that clears after a restart.
+- “Front camera temporarily not available”: too hot. Cool the cabin or park in the shade.
+- “Front sensor not aligned”, or any “fault” message: have it checked. Do the same after a front-end bump or a new windshield.
+= Collision and blind spot warnings
++ Pre-Collision Assist
+- Warns you with a light and tone, then readies the brakes, then brakes by itself if a crash is about to happen.
+- Works from 3 mph up. Pedestrians and cyclists are covered up to 50 mph.
+- At intersections it watches for oncoming traffic when you turn (up to 19 mph) and crossing vehicles (up to 40 mph).
+- You can’t turn it off, but you can change the alert sensitivity. Ford suggests high.
+- Automatic emergency braking and evasive steering can be switched off, and come back on at each start.
+- Evasive steering adds to your own steering when you swerve. It won’t swerve for you.
+- It turns off if you disable stability control. A light on the dash shows it’s off or limited.
+! It can’t prevent every crash and doesn’t see animals. Never test it.
++ Blind spot warning
+- A light in the mirror means a vehicle is beside or coming up behind you. It flashes if you signal that way.
+- Works in drive above 6 mph, and looks back about 13 ft, or 59 ft above 30 mph.
+- The car remembers if you switch it off.
+- Bike racks and trailers cause false alerts, so switch it off if it doesn’t switch itself off.
++ Cross traffic alert and braking
+- When reversing, it warns of vehicles coming from the sides, and can brake if you keep going.
+- Works while you reverse slower than 7 mph, for traffic doing about 5 to 37 mph.
+- Coverage is poor between large parked vehicles and in angled spaces. Back out slowly.
+- The braking is brief, so take over at once. Press the accelerator firmly to override unwanted braking.
+- The alert turns on at every start. The braking setting is remembered.
++ Exit warning
+- If traffic is approaching when you open a door, you get a light and a sound, and the door may stay shut.
+- To open anyway: pull a front handle twice quickly, or a rear handle three times.
+- Active when the car is on and stopped, and for about 3 minutes after you switch off. Locking the doors ends it.
+! It doesn’t notice animals, slow walkers or anything standing still. Always look first.
++ If a warning system stops working
+- The side sensors are behind the corners of the rear bumper. Clear snow and dirt, and don’t put stickers over them.
+- “Sensor blocked”: clean the bumper. “Fault”: have it checked, also after a rear impact.
+- After a service or a battery disconnect, drive a short distance to wake the systems up.
+= Parking and cameras
++ Parking sensors
+- Rear: up to 71 in, in reverse. Front: up to 28 in, in any gear but park. Both work below 5 mph.
+- Beeps get faster as you get closer. A steady tone means 12 in or less.
+- On screen, green is far, amber closer and red closest.
+- Mute the beeps with the button on the camera screen in reverse. The sensors themselves stay on.
+- “Parking Sensors not available. Sensor blocked”: rinse the bumpers with water and remove add-ons such as racks. It can also appear when creeping along a wall.
+! They can miss small, low or moving objects.
++ Reverse brake assist
+- Brakes for obstacles behind you between 1 and 7 mph. Press the accelerator firmly to override.
+- It only holds the brakes briefly, so press the pedal yourself or the car may roll again.
+- Not available? Turn on the parking sensors, cross traffic alert and traction control, close every door and the hood, unfold the mirrors and clean the camera. Then drive a short straight stretch.
+- Doesn’t work with a trailer attached.
++ Rear camera
+- Comes on in reverse. Red lines are closest and green are farthest. Curved lines follow your steering.
+- Zoom with + and –. Zooming hides part of the view.
+- Rear View Camera Delay keeps the picture on after you leave reverse, until about 6 mph or park.
+! The corners and the area under the bumper aren’t visible. The picture is wrong if the liftgate is open.
++ 360 camera
+- Press the camera button on the screen. Pick normal, normal with overhead, or split view.
+- In park, neutral or drive you get the front view. In reverse you get the rear.
+- Yellow dotted lines along the sides show the space your mirrors need.
+= Remotes and phone key
++ Remote
+- Unlock: one press opens all doors. If two-stage unlocking is on, the first press opens the driver’s door and a second within 3 seconds opens the rest.
+- Press the liftgate button twice to open it.
+- Find the car: press lock twice within 3 seconds.
+- Panic alarm: press once to start. Press again, or switch the car on, to stop.
+- Lost key? A dealer has to supply and program a new one.
+! Don’t leave a key in the car with children or pets. They can operate the windows and other controls.
++ Remote not working
+- Stay within 3 ft of the door or liftgate, and keep it away from phones and metal.
+- It goes to sleep after lying still for about a minute, so pick it up.
+- “Key battery low”: replace it with a CR2450. Pull out the key blade, twist a thin coin under the tab behind it, pry out the old battery, and fit the new one with + up. The key stays programmed.
+! Keep coin batteries away from children. If one is swallowed, get medical help at once.
++ Phone as a Key
+- Set it up in the Ford app: add your car’s VIN, finish authorization, then follow the prompts. Up to four phones.
+- Then set a backup start passcode on the touchscreen and keep it with you.
+- Works by Bluetooth, with a typical range of 131 ft.
++ Phone key not working
+- Won’t unlock: move closer, check that the Ford app is running and connected, then try its unlock button. If that fails, force close the app and reopen it.
+- “No Key Detected”: reconnect Bluetooth and move the phone near the cup holders.
+- Reinstalled the app? Remove the old key in the app, reset Phone as a Key in the car, then set it up again.
++ Start with the backup passcode
+- For a lost or dead phone. Press the brake and start button, enter the passcode, then press the brake and start button again within 20 seconds.
+- Five wrong codes lock it for 5 minutes.
++ Valet mode
+- With a remote: Settings, Valet Mode, and choose a four-digit code to lock the screen. Enter it again to exit.
+- With a phone key: the car shows an eight-digit valet passcode. The first five digits unlock the door keypad, and all eight start the car.
+= Locking and unlocking
++ From outside
+- With your key or phone within 3 ft, press the touchpad on the door window trim to unlock and open.
+- Touch the lock icon on the driver’s window trim to lock. It flashes once.
+- One long flash of the signals means unlocked. One short flash means locked.
+- No flash? A door, the liftgate or the hood is open.
++ From inside
+- Lock and unlock buttons are on the front doors. They work only with the front doors closed.
+- Rear doors: pull the handle once to unlock, again to open.
++ Door keypad
+- Touch the glass trim near the driver’s window to light it up. Leave no more than 5 seconds between presses, but don’t rush.
+- Unlock the driver’s door: enter your code. All doors: then press 3·4. Frunk: then press 7·8.
+- Lock: hold 7·8 and 9·0 together, with the driver’s door closed. No code needed.
+- Seven wrong codes switch it off for a minute.
++ Set your own keypad code
+- Enter the five-digit master code, press 1·2, enter your new code, then press 1·2 again. The doors lock and unlock to confirm.
+- Finish with 3·4, 5·6, 7·8 or 9·0 instead to save up to four more codes.
+- Erase all personal codes: master code, press 1·2, then hold 1·2 for 2 seconds.
+- Avoid five of the same digit or five in a row.
++ Find the master code
+- You need two keys, all doors closed and the car off. Finish within 30 seconds.
+- Put the first key in the backup slot and switch on without the brake. Wait a few seconds and switch off.
+- Swap in the second key and switch on again. The code shows on the driver display.
++ Automatic locking
+- These are under Settings, Vehicle, Locks.
+- Autolock: locks when you pass 12 mph with every door closed.
+- Autounlock: unlocks when you stop and open the driver’s door from inside.
+- Walk Away Lock: locks when the key or phone leaves the area, or after about 2½ minutes. Not if a key is inside or anything is open. You can turn its sound on or off.
+- Mislock Chirp: warns you if the car didn’t lock.
+- Two-stage unlocking: hold lock and unlock on the remote for 4 seconds to switch it on or off.
++ Won’t lock or unlock
+- If all doors unlock after you shut the last one, there’s a key inside.
+- A key left in a locked car is switched off. Press its unlock button to wake it.
+- Dead 12V battery: open the frunk with outside power and jump start the car.
+- As a fallback, use the remote’s buttons or the key blade.
+= Remote start and easy entry
++ Remote start
+- Start and stop it from the Ford app, after pairing. It warms or cools the cabin and battery. In cold weather, allow up to an hour.
+- Set cabin temperature, seat and wheel heat and defrost on the preconditioning screen.
+- The doors lock and the signals flash twice. You still need a valid key inside to drive. If the horn sounds, it didn’t start.
+- Won’t start if it’s disabled, not in park, already on, or the battery is too low.
+! Turn remote start off before anyone works on or under the car. Power outlets go live during remote start, so unplug devices.
++ Easy entry and exit
+- Moves the driver’s seat back up to 2 in when you switch off, and returns it when you switch on. Turn it on under Settings, Vehicle.
+= Alarm and garage door
++ Alarm
+- It arms when you lock the car. Unlock with the remote or phone, or start the car, to stop it.
+- When triggered, the horn sounds for 30 seconds and the lights flash for 5 minutes.
+- The car won’t start without a correctly coded key. Aftermarket remote starters aren’t compatible.
+- “Starting system fault”: have the car checked.
++ Program the garage door (HomeLink)
+- Three buttons on the driver’s sun visor. Park outside, with the car switched on and a fresh battery in your garage remote.
+- Press the HomeLink button until its light flashes. If it doesn’t, hold it for 20 seconds.
+- Hold the garage remote 1 to 3 in away and keep its button pressed until the light flashes fast or stays on.
+- Hold the HomeLink button for 2 seconds and release. Light steady: done. Flashing fast: repeat.
+- Still not working? Press Learn on the garage motor. Within 30 seconds, hold the HomeLink button for 2 seconds, two or three times.
+- Gates and Canadian remotes: tap the remote every 2 seconds while the car listens, instead of holding it.
+- Help: 1-800-355-3515 or homelink.com/Ford.
+! Don’t use it with a door that can’t stop and reverse for an obstacle, such as openers made before April 1982.
++ Erase the garage buttons
+- Hold the two outer buttons for about 10 seconds until the light flashes fast. Do this before you sell the car or return a lease.
+= Heating, cooling and air
++ Temperature and air
+- Auto runs the fan and vents for you. Changing either one turns Auto off.
+- Each side has its own temperature. Turn Dual off to control both from the driver’s side.
+- Send air to the windshield, dash or feet from the climate screen.
+- Recirculate may switch itself off to stop the windows fogging.
+- Run the air conditioning at least 2 minutes a month to keep it healthy.
++ Clear the windows
+- Max Defrost puts the fan on full, aims it at the windshield and turns on the rear defroster. There’s also a button on the light control.
+- The rear defroster heats the outside mirrors too, and turns itself off after a while.
+- Don’t scrape the mirrors or the inside of the rear window.
++ Save range in winter
+- E-Heat is the only cabin heater. Turning it off saves battery but leaves you with no cabin heat, and the windows may fog.
++ Good to know
+- The icy-road light means it’s 32 to 39°F outside. Roads can still be icy above that.
+- Only a certified technician should open the air conditioning system.
++ Change the cabin air filter
+- It’s behind the glove box. Open the glove box, unhook the damper, press the tabs on both sides and lower it fully.
+- Unclip the filter door, swap the filter and put everything back.
+= Seats and steering wheel
++ Sit safely
+- Sit upright and well back, reclined no more than 30 degrees.
+- Keep at least 10 in between your breastbone and the steering wheel.
+- Set the head restraint level with the top of your head. Bend your arms and legs slightly.
+! Don’t adjust the driver’s seat or steering wheel while moving.
++ Heated and ventilated seats
+- Tap the seat symbol on the screen and choose a level. Auto follows the climate settings.
+- The car must be on. The last setting may come back at the next start.
+- Don’t spill liquid on ventilated seats or block the space under them.
++ Heated steering wheel
+- Turn it on from the screen. On warm days it reaches full heat fast and then backs off, which is normal.
+! If you have reduced feeling in your skin, take care. Long use can burn.
++ Fold the rear seats
+- Unbuckle the belts and put the outer ones in their clips. Press the button and fold the seatback forward.
+- When you raise it, check that it latches and no belt is trapped behind it.
+- The center head restraint lifts up. Press the button to lower it. The outer ones are fixed in height.
+- To remove one, fold the seat first, then raise it fully and hold the button or buttons while you pull.
++ Steering wheel lock
+- It locks after you park and take the key away. If it won’t free up, turn the wheel slightly with a key in the car.
+= Windows, mirrors and wipers
++ Windows
+- Press or lift firmly and let go for one-touch. Go lightly to stop partway.
+- They work for a few minutes after you switch off, until a front door opens.
+- From outside: press unlock, then press and hold it within a second to open all windows. Hold lock to close them. Turn this on under Settings, Vehicle, Windows.
+- The button on the driver’s door locks the rear windows and the rear child locks together.
+- Buffeting noise with one window open? Open the opposite one a little.
+! Check for children, pets and hands before closing.
++ Fix one-touch windows
+- Close the window. Then, within 30 seconds: open and hold 2 seconds, close and hold 2 seconds, and do both again.
+- If a window keeps reversing with nothing in the way: lift firmly, let it stop, then lift and hold within 2 seconds. It won’t reverse for an obstacle while you do this.
++ Mirrors
+- With the car on, choose left or right on the driver’s door, adjust, then press the button again.
+- Power mirrors fold when you lock if Autofold is on, under Settings, Vehicle, Mirrors.
+- Loose or shaking after being folded by hand? Fold and unfold them with the button 3 to 4 times.
+- The inside mirror dims by itself, and the driver’s outside mirror follows. Keep its sensors uncovered.
++ Wipers
+- Twist the control for off, intermittent or auto, low and high. A second twist control runs the rear wiper.
+- With rain sensing on, the same control sets sensitivity. Dirt and insects can set it off.
+- Under Settings, Vehicle, Wipers: rain sensing, courtesy wipe, and rear wiper in reverse.
+- Switch wipers off before a car wash, and don’t run them on dry or icy glass.
++ Washer fluid
+- Press the end of the lever for the windshield. Twist the rear control to its top or bottom position for the rear.
+- One tank feeds both. Use ready-made fluid without silicone, and with antifreeze below 41°F. No tap water, and don’t dilute ready-to-use fluid.
+! Switch the car off before you add it. Washer fluid is flammable.
++ Change the wiper blades
+- Replace them if they feel rough or leave streaks after cleaning.
+- To park the front arms upright: in accessory mode, run the wipers and switch the car off when they reach the top. Don’t push them by hand.
+- Lift the arm, press the lock button, swap the blade and check it clicks. Don’t let the bare arm snap onto the glass.
+= Lights
++ Headlights
+- The control is left of the steering wheel. It goes back to Auto at each start.
+- High beams: push the lever away. Push again or pull to switch off. Pull slightly to flash.
+- Turn signals: tap for three flashes. Fast flashing means a bulb has failed.
+- Fog lights: button on the light control. They go off with the high beams.
+- Auto lights also come on with the wipers.
+! Auto may not switch on in daytime fog, and daytime running lights don’t light the rear. Turn the headlights on yourself.
++ Automatic high beams
+- Turn it on under Settings, Vehicle, Lighting, and leave the light control on Auto. Works above about 25 mph in the dark.
+- Override it by pushing the lever. The third push gives control back.
+- Switch it off in fog or heavy rain. It can miss cars hidden behind guard rails.
++ Lights when you park
+- Autolamp Delay sets how long the lights stay on. You’ll also find Welcome Lighting and daytime running lights in the same menu.
+- With the car off, pull the lever toward you to light your way. They go out 30 seconds after the last door closes.
+- Lights left on will switch themselves off to save the battery.
++ Mist inside a light
+- A fine mist is normal and clears. Puddles or drip marks aren’t, so have those checked.
++ Inside lights
+- Buttons overhead turn on all lights or each map light. Another button stops them coming on with the doors, and shows amber when off.
+- If you turn the rear lights on from the front, turn them off there too.
+- Dash brightness: buttons beside the light control.
+- Ambient color: Settings, General. Tap a color, and drag the slider to zero to turn it off.
+= Power outlets and storage
++ USB
+- Data and charging: lower dash, media bin and center console. Use these for media from a drive or phone.
+- Charging only: also on the back of the console and in the cargo area.
+- Use USB-IF certified cables.
++ Wireless charger
+- Below the dash. Lay one Qi phone in the middle, charging side down. A case can slow or block it.
+- If it stops, the phone has moved, is too hot, or something metal is there.
+! Keep coins, keys, credit cards and passports away. If you have a pacemaker or another implant, ask your doctor first.
++ 12V outlet
+- In the center console, and maybe in the cargo area. Up to 180 W (15 A).
+- Don’t leave things plugged in overnight.
++ 110V household outlet
+- On the back of the center console or the left rear side panel. Up to 400 W in park, maybe less while driving, shared between outlets.
+- Not for motors, compressors, old tube TVs, medical or other sensitive equipment.
+- Flashing light: overloaded. Unplug, switch the car off to cool, switch on, check the light is steady, then try a smaller load.
+! No extension cords or power strips.
++ Storage
+- Glove box: pull the latch to the left. Glasses holder: overhead, press near its rear edge.
+= Center screen and driver display
++ Find your way around
+- Status bar at the top, open app in the middle, app bar and climate at the bottom.
+- App launcher lists every app. The settings icon opens Settings.
+- Language, units and the clock are under General. Brightness and light or dark mode are under Display.
+- Some features lock at 5 mph and above.
++ Frozen screen
+- Hold seek forward and volume down on the steering wheel together for 10 seconds.
+- This also resets the car’s modem if the app or online features stop connecting.
++ Screen gets too hot
+- Long use of high cabin heat can do this. Lower the temperature. The screen may switch off for a while, but the rear camera still works.
++ Driver display
+- Power gauge: power used when you accelerate, and energy recovered when you slow. Gray lines on the right mean power is limited.
+- Battery gauge: amber is low, red is empty.
+- Start with your foot off the brake to see the full battery gauge. With a route active, it marks the charge you need to arrive.
+- Range is an estimate. It moves with speed, weather, hills, cabin heat and battery age.
+- An unplugged car uses a little range to keep the 12V battery charged.
++ Brake Coach
+- After each stop it shows how much energy you recovered. 100% is best. Turn it on under Settings, Vehicle.
++ Trips and energy use
+- App launcher, Trips. See energy used by driving, climate, accessories and outside temperature.
+- Driving scores drop quickly above 70 mph.
+- Trip 1 and 2 reset when you press Reset. The current trip resets at each start.
+= Phone, CarPlay and Android Auto
++ Pair your phone
+- Turn on Bluetooth, open Settings, Phone List, and press Add Phone. Pick the car on your phone and check that the numbers match.
+- Your contacts and calls are stored in the car. Unpairing the phone removes them.
++ CarPlay and Android Auto
+- After pairing, go to Settings, Phone List, pick your phone and tap the CarPlay or Android Auto icon.
++ Calls and texts
+- Answer or hang up with the phone button on the steering wheel, or on screen.
+- During a call you can mute, use the keypad, or press Privacy to move the call to your phone.
+- For texts you can listen, view, call or send a standard reply. Allow notifications on your phone first.
++ Music and other apps
+- App launcher, Media, then Bluetooth. Browse songs, albums and playlists from the screen.
+- Other phone apps must be open on the phone before the car can show them.
+= Navigation
++ Set a destination
+- Tap the search bar and type, or choose Recents, Saved or myTrends.
+- Or tap a place on the map and press Go. Tap the star to save a place.
++ Change the route
+- Add a stop: search during a trip, press Add, then Go.
+- Edit stops: search bar, myTrips, Current Trip.
+- Turn the volume knob while the voice speaks to adjust it. Tap the next-step box at the top to hear it again.
++ Map view and updates
+- Pinch to zoom. The button on the left changes the view.
+- Traffic: tools button, Navigation Settings, Traffic.
+- Maps update over Wi-Fi. For help, or USB updates, call 1-866-462-8837.
+- Built-in navigation needs a subscription after the trial. CarPlay and Android Auto maps still work without it.
+= Audio and voice
++ Sound
+- Press the volume knob for on and off. Tone, balance, and louder-with-speed are under Settings, Sound.
+- Presets: hold one to replace it with the current station. Choose up to six pages under Settings, Radio.
++ AM, FM and HD Radio
+- Seek finds the next station, and holding it goes faster.
+- HD icon gray: searching. Orange: digital sound. Press it to step through extra HD channels.
+- HD stations may fade to analog, or go silent, at the edge of their range.
++ SiriusXM
+- Your car includes a trial. Tune to channel 0 for your radio ID.
+- Tap the channel logo to add a favorite. Use Direct Tune to enter a number.
+- “Subscribe” or “Upgrade to Listen” with an active plan: refresh at siriusxm.com/refresh.
+- “No Satellite Signal”: move away from cover, clear snow or luggage off the antenna, or switch to internet.
+- “Channel Blocked”: turn off Block Explicit Content in Listener Settings.
+- Support: 1-888-539-7474.
++ Ford Assistant
+- Press the voice button and wait for the tone, or say the wake word. See Settings, Ford Assistant for examples and wake word choices.
+- Say names exactly as they appear on your phone. Symbols in names can confuse it.
+- Asking for songs by name doesn’t work over Bluetooth. Use USB.
++ Alexa
+- Settings, Amazon Alexa, Get Started, then sign in with the code.
+- The car must be in your Ford app, with connectivity, data sharing and location turned on.
+- Say “Alexa”, or press the voice button first if the wake word is off. Contacts are shared per phone.
+= Profiles, Wi-Fi and updates
++ Personal profiles
+- Each driver can save seat, mirror, radio, navigation and driver assistance settings.
+- In park, tap the profile icon in the status bar, then Add New.
+- Link a remote or phone so unlocking loads your profile. Up to three remotes. Guest can’t be linked.
+- Hold a memory button to save seat and mirror positions. Other settings save as you change them.
++ Connect the car
+- Settings, Connectivity. Turn on Connected Vehicle Features for the Ford app, map data and online services.
+- Ford app: log in, add your car, choose activate, and check the name on the car’s screen matches your account.
+- App won’t connect? Check connectivity is on, move to better signal, then reboot the screen.
+- Turning off data or location sharing stops some features.
++ Wi-Fi
+- Settings, Connectivity, Wi-Fi, View Available Networks.
+- Weak signal? Park closer and open the garage door. Tinted windows can block it.
+- Older WEP networks don’t work.
++ Hotspot
+- Settings, Connectivity, Vehicle Hotspot. Scan the code and start a trial or plan. Change the name and password there after it’s active.
+- “No internet”: check your plan or move to open sky.
++ Software updates
+- Settings, Software Updates. Turn on Automatic Updates, choose a regular overnight time and connect to Wi-Fi.
+- Some install as you drive. Others need the car parked, off and closed. Most take under 30 minutes.
+- They won’t start with a low 12V battery, a door open, or the hazards or parking lights on.
+! During a parked update you can’t cancel, drive, charge or use the remote. You can only get in with the key blade.
++ Reset
+- Settings, General, Reset. Several kinds are listed, including Phone as a Key.
+= Trunk and frunk
++ Open the frunk
+- The car must be in park. Watch for low garage ceilings.
+- Screen: Settings, Controls, frunk icon. Remote: press the frunk button twice within 3 seconds.
+- Phone: use the app button within 3 ft of the car. Keypad: your code, then 7·8.
+- By hand: pull the release lever inside the left front door twice, then lift.
+- No power? See “Open the frunk with no power” under Breakdowns.
++ Close the frunk
+- Lower it and press lightly as it drops. Check that no frunk warning is showing before you drive.
+- If it closes by itself, take off any weight or snow. If it keeps happening, have it checked.
+! Stuck inside? Press the glowing release button. Keep children and pets out, and keep keys away from children.
++ Remove the frunk covers
+- Go in this order: rear, left, right. Start at the back edge and pull up at each clip.
++ Cargo area
+- The load floor has a low and a high position. Use the high one for a flat floor with the seats folded.
+- Tie-down points are behind the rear seats.
+= Loads and trailers
+! Ford does not approve this car for towing. Never tow a trailer with it.
++ How much can you carry?
+- Find “The combined weight of occupants and cargo should never exceed” on the driver’s door label.
+- Subtract the weight of everyone in the car. What’s left is your limit for cargo.
+- Example: a 1,400 lb limit with five 150 lb people leaves 650 lb.
+- Subtract anything you’ve added to the car, too.
++ Load it well
+- Stay within the axle limits (GAWR) and total limit (GVWR) on the driver’s door label.
+- Spread roof loads evenly and keep heavy things low. Slow down and leave more room to stop.
+- Fit tires that can carry at least as much as the originals. Stronger ones don’t raise the limit.
+! Too much weight can cause loss of control or a rollover, even when there’s room for more.
+= Child seats
+! Never put a rear-facing seat in front of an active airbag. Keep children 12 and under in the back whenever you can.
+! Never leave a child or pet in the car. It can get deadly hot very quickly.
++ Which seat does your child need?
+- Up to about 40 lb, usually age 4 or younger: a child seat.
+- About 40 to 80 lb, or 100 lb if the maker allows, and under 57 in: a booster with the lap and shoulder belt.
+- Over 57 in or 80 lb, once the belt fits: the car’s own seatbelt.
+- Drop the booster only when your child sits right back with knees bent at the edge, the lap belt low on the hips and the shoulder belt mid-shoulder, for the whole trip.
+- State and provincial laws differ, so check yours. For free fitting help call NHTSA at 1-888-327-4236, or Transport Canada at 1-800-333-0371.
++ LATCH or seatbelt?
+- Child plus seat up to 65 lb: LATCH or the seatbelt.
+- Over 65 lb, rear-facing: the seatbelt. Over 65 lb, forward-facing: the seatbelt and top tether, with or without the lower anchors.
+- Always attach the top tether on a forward-facing seat that has one.
++ Install with the seatbelt
+- Thread the belt through the seat as its maker shows, without twists, and buckle it.
+- Pull the shoulder belt all the way out, then let it feed back. Clicking means it’s locked.
+- Press or kneel on the seat while pulling the belt tight, then attach the tether.
+- Tug it at the belt path. It should move less than 1 in.
++ Install with LATCH
+- The lower anchors are where the seatback meets the cushion. Tether anchors are on the back of the rear seat.
+- Center seat: its anchors are 20 in apart, not the usual 11. Use them only if the seat has strap-type hooks and its maker allows that spacing.
+- Never hook two child seats to one anchor.
++ Attach the top tether
+- Outer seats: run it under the head restraint, between the posts. Center seat: over the lowered head restraint.
+- Clip it to the anchor for that same seat and tighten as the maker says.
+- With rigid LATCH hooks, keep it just snug. Don’t lift the seat off the cushion.
++ Child locks
+- One button on the driver’s door locks the rear inside handles and the rear windows. The light shows it’s on, and it stays on when you switch off.
+- Test it by pulling the inside handle twice.
+- To get out from the back, lower the window and use the outside handle.
+= Seatbelts and airbags
++ Wear it right
+- Lap belt snug and low on the hips. Shoulder belt over the middle of the shoulder, never under the arm.
+- Front belt height: press the button, slide it, then tug down to check that it locks.
+- Pregnant: lap belt low under the belly, shoulder belt across the middle of the chest.
+- One person per belt, and nobody rides in the cargo area.
++ Belt stuck or locked
+- It locks if pulled fast, in hard braking or on a slope. Let it back a little and pull slowly.
+- Clicking as it feeds back means it’s in child-seat mode. Unbuckle and let it retract fully to clear it.
++ Seatbelt reminder
+- Heavy bags on a seat can set it off.
+- Each front seat’s reminder can be switched off by fastening and unfastening the belt four times. Ford advises leaving it on. The full steps are on Ford’s page.
++ Belt checks and extensions
+- Look for cuts and wear now and then. After a crash, have all belts and child seat anchors inspected.
+- If a belt won’t reach, get an extension from a Ford dealer. Don’t use one if the belt already fits, or for a child seat.
++ Airbags
+- Front, knee, side (front and rear seats) and roof curtain airbags. They need no routine maintenance.
+- Sit at least 10 in from the steering wheel, upright, with your feet on the floor.
+- A loud bang and powder are normal. The powder can irritate skin and eyes, and parts stay hot.
+! Keep arms, objects and stickers off the airbag covers. Don’t lean on the doors or fit seat covers Ford hasn’t approved.
++ Front passenger airbag light
+- It’s on the overhead console. Off is correct for an empty seat or a small child. On is correct for an adult.
+- Off with an adult seated? Switch the car off, have them sit upright and centered, restart and wait 2 minutes. If it stays off, they should ride in the back.
+- On with a child seat fitted? Switch off, remove the seat and install it again.
+- Things under or hanging on the seat can confuse it. So can feet pushing from behind.
++ Airbag warning light
+- It should light briefly when you switch on.
+! If it never lights, stays on, flashes, or you hear five tones, get it serviced right away. The airbags may not work in a crash.
+= Alerts and emergency calls
++ Rear seat reminder
+- If a rear door was used before or during the trip, the car reminds you to check the back seat when you switch off.
+- Settings, Vehicle, Rear Occupant Alert: Alert & Horn, Alert Only (the default) or Off.
+- Leave Child Seat Installed on if you use a child seat. Turn it off for a booster or plain seatbelt.
+! It watches doors and belts, not people. Always look for yourself.
++ 911 Assist
+- After a crash that sets off an airbag, the car can call 911 through your paired phone. You get about 10 seconds to cancel.
+- Turn it on beforehand, and keep a charged phone connected and secured. It works only where 911 is the emergency number.
+! If you can call 911 yourself, do it at once. If you hear nothing within 5 seconds of a crash, it may not be working.
++ Low-speed sound
+- The car makes a quiet sound out of park so people can hear it coming. That is normal.
+= Crash, jump start and roadside help
++ Call roadside assistance
+- United States: 1-800-241-3673. Canada: 1-800-665-2006. Open 24 hours a day.
+- Have your VIN, mileage and exact location ready.
+- Covers jump starts, lockouts, winching within 100 ft of a maintained road, and towing to a dealer within 50 mi.
+- Out of charge? They tow you up to 50 mi to a certified dealer, a public charger or home.
+- Flat tires are not covered on cars that come with an inflator kit.
++ After a crash
+- If you can: move to a safe spot, open the windows before switching off, shift to park, set the parking brake, turn on the hazards and take the keys at least 16 ft away.
+- Tell responders the car is electric. Stay clear of leaking fluid and gas.
+- A serious crash turns on the hazards and cabin lights and unlocks the doors. Press the hazard button to stop the alert.
+- The car may brake by itself after a crash to avoid a second one. Press either pedal to override.
+- The high-voltage system may shut off. A dealer has to check the car before it will run again.
+! Fire, smoke or sparks: get out, move well away, call 911 and say it is an electric vehicle. Don’t try to put it out.
+! Battery damage can cause a fire later. Keep a badly damaged car outdoors, at least 49 ft from buildings and vehicles. Call for help if the battery gurgles or bubbles.
++ Hazard flashers
+- The button is on the center console and works with the car off. Long use drains the battery.
++ Open the frunk with no power
+- Take off the small cover on the front of the car, below the headlight: press its top right edge, then pull the bottom left toward you.
+- Pull out the two wires. Connect a 12V jump box, red to red and black to black, and switch it on. The latch releases.
++ Jump start
+- This is for the 12V battery under the hood. The main battery can’t be jump started.
+- Remove the rear and left frunk covers to reach the jump points.
+- Connect in order: red to your positive point, red to the good battery’s positive, black to the good battery’s negative, black to your ground point.
+- Unlock the driver’s door. Run the other engine moderately fast, put yours in park and switch it to ready to drive.
+- Leave both running for at least 3 minutes, then disconnect in reverse order with the headlights off.
+! Use a 12V source only, and attach the last black clamp to the ground point and nowhere else. Don’t push start the car.
+= Flat tire
++ When a tire goes flat
+- Don’t brake hard. Slow down gradually, hold the wheel firmly and pull well off the road.
+- There is no spare and no jack. You have a sealant and inflator kit under the rear load floor.
++ Can you seal it?
+- Yes, for a hole in the tread up to 0.2 in wide, between -40 and 158°F. Leave the nail or screw in.
+- No, for a sidewall hole, a larger hole, or a tire already driven on while low. Call roadside assistance.
+- One canister does one tire. Check its use-by date.
++ Stage 1: seal and inflate
+- Park on level ground, hazards on, parking brake set, car off.
+- Uncoil the black hose. Fit its connector into the port marked with a punctured tire on the blue label, and twist clockwise until it locks.
+- Remove the valve cap, screw the hose onto the valve and plug the kit into the 12V outlet.
+- Switch on and fill to the pressure on the driver’s door label. Switch the kit off to read the gauge.
+- Disconnect, refit the cap, and put the red speed warning sticker on the dash.
+- Drive 4 mi at no more than 50 mph to spread the sealant.
+! Stop and call for help if the sidewall bulges, or if the tire isn’t at pressure within 15 minutes. Don’t stand over the kit.
++ Stage 2: check the pressure
+- Stop after 4 mi. Connect the hose, turn the dial to air and top up to the door label pressure.
+- The repair is temporary: up to 120 mi, at no more than 50 mph.
+- If the car vibrates or feels wrong, pull over and call roadside assistance.
+! The plug and hose can be hot after use.
++ Afterward
+- Have the tire serviced soon, and the pressure sensor and valve stem replaced.
+- Get a new canister and hose from a dealer. Replace an unused canister after four years.
+- The kit also tops up tires: use the port marked with a pump on the gray label.
++ If a shop lifts the car or changes a wheel
+- Jack only at the points marked by small arrows on the sills. Block the diagonally opposite wheel.
+- Wheel nuts: 150 lb·ft (M14 x 1.5). Clean the hub and wheel faces, and retighten within 100 mi.
+! Never jack on the battery box, never get under a car held by a jack, and have everyone get out first.
+= Being towed
++ The right way
+- All four wheels off the ground: a flatbed, or a wheel lift with dollies. No sling belts.
+- The same goes for towing it behind an RV. It can’t be flat-towed for recreation.
+! Don’t winch from the battery protection rails.
++ Emergency flat tow
+- Only when no dolly or trailer is available. Forward only, up to 35 mph and 50 mi.
+- Secure the car to the tow vehicle, switch to accessory mode and set the parking brake.
+- Open Settings, Vehicle, and hold Emergency Tow until the message appears.
+- Hold the brake, shift to neutral, release the parking brake and switch off.
+- Pressing the brake during the tow drains the 12V battery. Connect outside power, or disconnect the negative terminal, for the trip.
+- To end it: switch on, hold the brake and shift to park.
++ Towing eye
+- It is in the tray under the load floor. The mounting point is behind a cover on the right side of the front bumper: press the top in, lift and pull.
+- Left-hand thread, so turn it counterclockwise to tighten. Tighten it fully.
+= Fuses
++ Check a fuse
+- Check one when something electrical stops working. A broken wire inside means it has blown.
+! Replace it with the same amp rating only. A higher one can start a fire. Disconnect the battery before working on high-current fuses.
++ Where they are
+- Under-hood box: remove the frunk cover, pull the latch and lift off the top cover, lift the lever and unplug the connector, release both latches, take the box out and turn it over.
+- Cabin box: passenger footwell, behind a clip-on lid.
+- Front bumper: two in-line 20A fuses for the frunk, behind the small cover below the headlight.
++ Under-hood box: cabin and body
+- Outlets and USB: 61 and 71 power points (20A), 52 rear USB (5A), 53 console USB (10A).
+- Seats and wheel: 42 driver seat (30A), 45 passenger seat (30A), 54 heated and ventilated seats (30A), 55 heated seats (30A), 35 heated steering wheel (15A).
+- Wipers and glass: 74 front wipers (30A), 72 rear wiper (20A), 81 rear washer (10A), 85 rain sensor (5A), 76 rear defroster (30A).
+- Lights and horn: 25 right headlight (25A), 78 left headlight (25A), 26 headlight module (10A), 37 horn (20A).
+- Doors: 68 front driver (20A), 23 rear driver (20A), 79 front passenger (20A), 69 rear passenger (20A).
+- Liftgate and frunk: 64 power liftgate (30A), 56 frunk module (20A), 21 and 28 frunk relay (5A).
+- Air and sound: 38 blower (40A), 41 amplifier (20A).
++ Under-hood box: drive and power systems
+- 6 transmission oil pump (25A), 11 powertrain module (15A), 12 heat pump (15A), 13 grille shutter, A/C compressor and heater (15A), 14 secondary drive unit on GT (15A).
+- 15 battery module (5A), 16 battery charge module (10A), 18 powertrain module (10A), 20 charge port light (5A), 29 DC converter (5A).
+- 19 brake module (10A), 43 ABS valves (40A), 49 ABS pump (60A), 31 power steering (5A), 65 vehicle dynamics (30A).
+- 27 keep-alive power (5A), 32 body module (30A), 59 body module (40A), 36 hybrid powertrain modules and auxiliary box (10A), 44 auxiliary box (60A), 50 cooling fan (60A), 57 diagnostic port (10A).
++ Cabin box
+- 4 display (10A), 17 SYNC (15A), 22 instrument cluster and steering column (7.5A), 23 audio (20A).
+- 7 passenger door (30A), 14 driver door (30A), 9 auto-dimming mirror (5A), 11 power liftgate and telematics (5A), 12 alarm and door keypad (5A).
+- 18 wireless charger and driver monitor (7.5A), 19 headlight switch, Bluetooth and start button (7.5A), 21 gateway and climate (7.5A), 16 active suspension on GT (15A), 3 and 10 extended power module (10A).
+= Service and fluids
++ Service schedule
+- Every 10,000 mi or 12 months: rotate the tires and inspect the brakes, coolant, steering, suspension and wheels.
+- Every 20,000 mi: cabin air filter. Sooner in dusty places.
+- Every 3 years: brake fluid, at a dealer.
+- 150,000 mi or 10 years: electric drive fluid.
+- 200,000 mi or 10 years: coolant, then every 100,000 mi or 5 years.
+- Check your car’s own schedule at ford.com/support/maintenance-schedule. Keep your receipts.
++ Check it yourself
+- Monthly: lights, tire wear and pressure, washer fluid.
+- Every six months: 12V battery connections, drain holes, hoses, door seals, hinges and latches, parking brake, seatbelts, warning lights and wipers.
++ Under the hood
+- Coolant, brake fluid, washer fluid and the fuse box are there. Lift off the frunk covers to reach some of them.
++ Coolant
+- Check it cold. When hot it can read above MAX. Add some if it’s at or below MIN.
+- Use pre-mixed coolant to spec WSS-M97B57-A2. Don’t mix types or colors, or add sealers.
+- Adding more than about a quart a month? Have it checked.
+- Emergency only: plain water will get you to a workshop. Have the system drained, cleaned and refilled soon after.
+- Capacity: standard range RWD 13.84 qt, AWD 14.79 qt. Extended range RWD 12.68 qt, AWD 13.53 qt. GT 15 qt.
+! Never open the cap with the car on or hot. Wait 10 minutes, cover the cap with a thick cloth and turn it slowly.
++ 12V battery
+- The main battery keeps it charged, even with the car off, unless the main battery is low.
+- “Battery state of charge low”: drive, or use a charger with its negative clamp on the car’s ground point.
+- “Turn power off to save battery”: switch off soon.
+- “Charging system service now”: have it checked immediately. For “service soon” or a light that stays on, get it checked as soon as you can.
+- Have a dealer replace it. The car must be set up for the new battery.
++ Parts and bulbs
+- Cabin filter FP-131. Wipers: driver WW-2432-A, passenger WW-2052-A, rear WW-1510.
+- All lights are LED, and a dealer replaces them. Have the headlight aim checked after a crash.
+= Tires and pressure
++ Check the pressure
+- Use a gauge monthly and before long trips, with tires cold. The right pressure is on the driver’s door label, not the tire.
+- Tires warm from driving read about 4 psi high. Set them 4 psi over the label, then recheck cold.
+- See live readings in the tire pressure app, but don’t use them in place of a gauge.
+! Low tires are the top cause of tire failure. One can lose half its air and still look fine.
++ Tire pressure light
+- Steady: a tire is low. Fill it, then drive at least 2 minutes above 20 mph to clear the light.
+- Flashes for a minute, then stays on: the sensor system has a fault. New wheels, sealant or a damaged sensor can cause it.
+- A cold snap can trigger it.
++ When to replace
+- At 2/32 in of tread, level with the wear bars. Also for bulges, cracks or cuts.
+- After six years, whatever the tread. The last four digits of the DOT code are the week and year made: 2501 is week 25 of 2001.
+- Match the original size, load and speed rating. On all-wheel drive, replace all four instead of mixing worn and new.
+- Tread punctures up to 1/4 in can be repaired by a shop with the tire off the wheel. Plug-only repairs aren’t reliable.
+- Get new valve stems with new tires.
++ Rotation and wear
+- Rotate every 10,000 mi, then reset pressures. If the front and rear pressures differ on the label, reset the monitoring system too.
+- Pulling to one side or uneven wear? Have the alignment checked.
+! Stuck? Don’t spin the wheels above 34 mph. A tire can explode within seconds.
++ Winter and summer tires
+- Winter: fit them on all four wheels at 45°F or below, or for snow and ice.
+- Summer: don’t use them at 45°F or below. Store above 19°F. If they’ve been colder, warm them to at least 41°F for 24 hours before use.
++ Snow chains
+- Rear wheels only, no more than 10 mm thick, 30 mph at most, and never on bare roads.
+- Non-GT: only on 225/60R18 or 225/55R19 all-season tires. GT: only on 225/55R19 all-season. Never on 245/45R20.
+- If they bang or rub, stop and tighten them, or take them off.
++ Read the sidewall
+- In P215/65R15 95H: 215 is width in mm, 65 is height as a percentage of width, 15 is wheel size in inches, 95 is load and H is speed.
+- Speed letters: S 112 mph, T 118, H 130, V 149, W 168, Y 186.
+- Grades: a higher treadwear number lasts longer. Wet traction runs from AA (best) to C. Heat resistance runs from A (best) to C.
+- The maximum pressure on the tire isn’t the pressure to use.
+= Cleaning, storage and accessories
++ Wash the outside
+- Remove bird droppings, insects and tar quickly. Take off antennas and accessories before a car wash.
+- Pressure washer: 12 in away, straight on, a spray of 40° or wider, up to 1,000 psi and 73°F. Not on cameras or sensors.
+- Lights: car shampoo and cool water. Don’t scrape them or wipe them dry.
+- Wheels: wheel cleaner on cool wheels only. No acids, chrome cleaner or abrasives.
+- Rinse underneath often, especially after mud. Drive a few minutes after washing if the car will sit, so the brakes don’t rust.
+- Wax once or twice a year, in the shade. Skip matte black trim.
+- Paint chips: the color code is on the front left door jamb.
++ Clean the inside
+- Screens: dry microfiber cloth only.
+- Dash: a damp soft cloth. No alcohol, chemicals or shiny polish.
+- Seats, carpet, plastic and vinyl: vacuum, then mild soap and water on a soft cloth. Don’t soak fabric.
+- Belts: mild soap and water. Vacuum the buckles and don’t poke anything in.
+- Wipe up hand sanitizer and air freshener right away.
+! No solvents or strong cleaners on seats, dash or steering wheel, since they can affect the airbags. Never bleach a seatbelt.
++ Store it for 30 days or more
+- Keep it dry, ventilated and out of the sun. Wash it first.
+- Charge to about 50%. Fill the tires to the label pressure. Check that the parking brake releases fully.
+- Disconnecting the 12V battery? Wait 30 minutes after switching off with the doors closed.
+- Move it at least 25 ft every 15 days.
++ Bring it back
+- Wash it, then check tires, wipers, coolant and battery terminals.
+- Try the brake pedal, and roll 15 ft back and forth to clear rust.
++ Accessories
+- With a body kit the car sits lower, so take care over curbs and ramps.
+- Dealer-fitted Ford accessories are covered for 24 months, or the rest of your new car warranty if that is longer. Ford Licensed ones are covered by their maker.
+- Have a dealer fit radios and alarms. Other electronics can drain the battery or cause faults.
+= Symbols and overview
++ Warning lights that need action now
+- Red brake light: make sure the parking brake is off. If it stays on, stop safely.
+- Stop safely light: pull over. If the message says to exit, get out and call for help.
+- Steering light with “Steering loss”: stop in a safe place.
+- Red battery gauge: the main battery is empty. Charge as soon as you can.
+- Airbag light: have it serviced right away.
++ Lights to get checked soon
+- ABS, yellow parking brake light, powertrain service, 12V battery, and stability control if you didn’t switch it off.
+- Tire pressure: stop and check the tires as soon as it’s safe.
++ Lights that are just telling you something
+- Ready to drive (green), plugged in, high beams, automatic high beams, fog lights, turn signals.
+- Auto hold, one-pedal drive, the drive mode, cruise control, lane keeping and lane centering.
+- A door, the hood or the liftgate is open. Low washer fluid. Icy road.
+- Blind spot, collision warning or driver alert is off or not available.
+- Limited performance: the battery is too hot or cold.
++ Where things are
+- Charge port: front left. Rear parking and side sensors: rear bumper. Radar: behind the lower grille.
+- Cameras: liftgate, grille and mirrors with the 360 system, plus one behind the inside mirror.
+- Left and right always mean as seen from the seats, facing forward.
++ VIN and toll tags
+- The VIN is on the left side of the dash. The eighth digit tells you your battery type.
+- Put toll tags on the windshield just to either side of the mirror. The rest of the glass has a coating that blocks them. Don’t cover the sensors.
+= Help, warranty and legal
++ Contact Ford
+- United States: 1-800-392-3673. Canada: 1-800-565-3673. Ford Credit: 1-800-727-7000.
+- Have your VIN, mileage, phone number and dealer’s name ready.
+- Other countries are listed on Ford’s page.
++ Warranty
+- Warranty repairs must be done by an authorized dealer. Not every dealer can do every repair.
+- Report problems early and keep your maintenance receipts. Neglect or unapproved changes can cost you coverage.
+- The Warranty Guide is at ford.com/support/owner-manuals.
+- Ford Protect is optional extra coverage that you pay for. Call 1-800-367-3377.
++ If a repair goes wrong
+- Start with the service advisor, then the dealer’s manager, then Ford.
+- Next, BBB AUTO LINE offers mediation and arbitration: 1-800-955-5100. Decisions usually take 40 days, and you can reject them.
+- California has its own lemon law steps, including written notice at least 30 days before some lawsuits. Read Ford’s page for the exact rules.
+- Canada: CAMVAP, 1-800-207-0685. Its decision is final for both sides.
++ Report a safety defect
+- United States: NHTSA, 1-888-327-4236 or safercar.gov. Canada: Transport Canada, 1-800-333-0510. Tell Ford too.
++ Your data
+- A crash recorder keeps about 30 seconds or less around a crash: speed, pedals, steering and seatbelts. With BlueCruise on, it may also keep driver photos.
+- The modem sends vehicle data to Ford unless you turn sharing off under Settings, Connectivity.
+- Paired phones leave contacts, texts and call history in the car.
+- Before you sell, do a factory reset, then check the privacy settings.
++ Other notes
+- SUVs roll over more easily than cars. Avoid sharp turns and high speed, and always buckle up.
+- Airbags, belt tensioners and remote batteries may contain perchlorate, which can need special disposal.
+- Moving the car abroad? Check local rules first, and send Ford your VIN and new address at expcso@ford.com.
+- The newest manual is in the car, under Apps, Owner’s Manual.</script>
+<script>
+{
+const V='',$=i=>document.getElementById(i),lines=i=>$(i).textContent.trim().split('\n');
+const link=(u,p)=>`https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=10824&languageCode=en&countryCode=USA&Uid=G${u}&ProcUid=G${p}&userMarket=usa&div=f${V?`&vCode=${V}&vFilteringEnabled=True`:''}&buildtype=web`;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SYN={trunk:'luggage frunk',boot:'luggage',hood:'hood frunk','front trunk':'frunk',carplay:'carplay',screen:'display',touchscreen:'display',lights:'lamps lighting headlamps',light:'lamp lighting',headlight:'headlamp',headlights:'headlamps',blinker:'turn signal',flat:'flat sealant',spare:'flat sealant',puncture:'flat sealant',plug:'charge',charger:'charging charger',supercharger:'dc charging',range:'range',ac:'air conditioning',heat:'heater heated temperature',heating:'heater heated temperature',cold:'cold heater heated defrost',autopilot:'bluecruise lane',selfdriving:'bluecruise lane','self-driving':'bluecruise lane','hands-free':'bluecruise',regen:'pedal',regenerative:'pedal',fob:'remote',key:'key remote',app:'app phone',wifi:'wi-fi hotspot',internet:'wi-fi modem hotspot',maps:'navigation map',gps:'navigation',update:'update',ota:'software',reset:'reset rebooting',reboot:'rebooting reset',frozen:'rebooting reset',carseat:'restraint','car seat':'restraint',baby:'child',kids:'child',isofix:'anchor',latch:'anchor',dead:'jump charge',tpms:'pressure',psi:'pressures',wash:'cleaning',clean:'cleaning',windscreen:'windshield',cruise:'cruise',emergency:'emergency hazard',stuck:'manual release towing',music:'audio media',siri:'phone carplay',vin:'identification',warranty:'warranty protect',service:'maintenance',oil:'maintenance',tow:'towing',hitch:'trailer',camera:'camera',error:'messages',warning:'warning messages',v2h:'power outlet',valet:'valet',defog:'defrost',regeneration:'pedal'};
+Object.assign(SYN,{carseat:'child',latch:'latch anchor',isofix:'latch anchor','car seat':'child',booster:'booster'});
+// Ford's topics, by Ford section
+const by={};let base='',sec='';
+for(const l of lines('data')){if(l.startsWith('##'))continue;
+  if(l[0]==='#'){const f=l.slice(1);base=f.split(' - ')[0];const m=f.match(/(12V|110V)/);sec=base+(m?` (${m[1]})`:'');continue}
+  const [t,i]=l.split('|'),[u,p]=i.split(',');(by[sec]??=[]).push({u,p,t:t.replaceAll('~',base).split(' - Vehicles With')[0]})}
+// Combined outline
+const CH=[],SEC={},OLD={};
+for(const l of lines('outline')){if(l[0]==='#'){CH.push({n:l.slice(2),id:slug(l.slice(2)),s:[]});continue}
+  const [n,f]=l.split(' = '),c=CH.at(-1),s={n,id:'s-'+slug(n),c,b:[],f:f.split(';').map(x=>x.trim())};
+  s.t=s.f.flatMap(x=>by[x]);s.f.forEach(x=>OLD['s-'+slug(x)]=s.id);c.s.push(s);SEC[n]=s}
+let cur;for(const l of lines('guide')){const k=l[0],x=l.slice(2).trim();if(k==='='){cur=SEC[x];if(!cur)throw Error('Unknown section '+x)}
+  else if(x)cur.b.push([k,x,k==='+'?cur.id+'--'+slug(x):''])}
+const body=s=>{let h='',open='';const shut=()=>{if(open)h+='</ul>';open=''};
+  for(const [k,x,id] of s.b){if(k==='+'){shut();h+=`<h4 id="${id}">${esc(x)}</h4>`;continue}
+    if(open!==k){shut();h+=`<ul class="${k==='!'?'warn':'b'}">`;open=k}h+=`<li>${esc(x).replace(/\b1-\d{3}-\d{3}-\d{4}/g,'<span class="n">$&</span>')}</li>`}
+  shut();return h};
+// Saved: section ids, plus Ford topic ids kept from the first version of this page
+let saved=[];try{saved=JSON.parse(localStorage.getItem('mache-saved')||'[]')}catch{}
+const mark=(id,n)=>`<button data-s="${id}" aria-pressed="${saved.includes(id)}" aria-label="Save ${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>`;
+const savedHTML=()=>{const a=saved.map(i=>{const z=Object.values(SEC).find(z=>z.id===i);if(z)return `<li><a href="#${z.id}">${esc(z.n)}</a>${mark(i,z.n)}</li>`;
+  const t=Object.values(by).flat().find(t=>t.u===i);return t?`<li><a target="_blank" rel="noopener" href="${esc(link(t.u,t.p))}">${esc(t.t)}</a>${mark(i,t.t)}</li>`:''}).join('');return a?`<h4>Saved</h4><ul class="sv">${a}</ul>`:''};
+const secHTML=s=>`<section id="${s.id}"><div class="hd"><h3>${esc(s.n)}</h3>${mark(s.id,s.n)}</div>${body(s)}<details${s.b.length?'':' open'}><summary>Ford’s full pages for this section (${s.t.length})</summary><ul class="src">${s.t.map(t=>`<li><a target="_blank" rel="noopener" href="${esc(link(t.u,t.p))}">${esc(t.t)}</a></li>`).join('')}</ul></details></section>`;
+const out=$('out'),q=$('q'),nav=$('nav');
+function search(s){const alts=[];let x=s.toLowerCase().trim();
+  for(const k of Object.keys(SYN).filter(k=>k.includes(' ')))if(x.includes(k)){alts.push(SYN[k].split(' '));x=x.replace(k,' ')}
+  for(const w of x.split(/\s+/).filter(w=>w&&!/^(the|a|an|my|to|how|do|does|i|is|of|in|on|for|and|with|it|what|car|turn|open|use)$/.test(w)))alts.push([w,...(SYN[w]||'').split(' ').filter(Boolean)]);
+  if(!alts.length)return [];
+  const hit=(h,w)=>{const i=(' '+h).search(new RegExp('[^a-z0-9]'+w.replace(/[^a-z0-9]/g,'\\$&')));return i>=0},res=[];
+  for(const c of CH)for(const z of c.s){const parts=[{h:'',id:z.id,x:[]}];
+    for(const [k,t,id] of z.b)k==='+'?parts.push({h:t,id,x:[]}):parts.at(-1).x.push(t);
+    for(const p of parts){const H=p.h.toLowerCase(),N=z.n.toLowerCase();let n=0,sc=0;const ls=new Set;
+      for(const al of alts){let m=0;al.forEach((w,i)=>{const d=i?.7:1;if(hit(H,w))m=Math.max(m,5*d);if(hit(N,w))m=Math.max(m,2*d);p.x.forEach(t=>{if(hit(t.toLowerCase(),w)){ls.add(t);m=Math.max(m,3*d)}})});if(m)n++;sc+=m}
+      if(n&&(p.x.length||p.h))res.push({n,sc:sc+Math.min(ls.size,4)*.3,z,p,ls:[...ls]})}
+    for(const t of z.t){const a=t.t.toLowerCase();let n=0,sc=0;for(const al of alts){const i=al.findIndex(w=>hit(a,w));if(i>=0){n++;sc+=i?1.2:1.8}}if(n)res.push({n,sc,z,t})}}
+  const best=Math.max(0,...res.map(r=>r.n));return res.filter(r=>r.n===best).sort((a,b)=>b.sc-a.sc)}
+function render(jump){const s=q.value.trim();let h=location.hash.slice(1),foc='';
+  const [root,sub]=h.split('--');const id=OLD[root]||root,z=Object.values(SEC).find(x=>x.id===id);
+  if(z){foc=sub?h:id;h=z.c.id}const ch=CH.find(c=>c.id===h);
+  nav.innerHTML=`<a href="#contents"${!ch&&!s?' aria-current="page"':''}>Contents</a>`+CH.map(c=>`<a href="#${c.id}"${!s&&c===ch?' aria-current="page"':''}>${c.n}</a>${!s&&c===ch?`<div>${c.s.map(x=>`<a href="#${x.id}">${esc(x.n)}</a>`).join('')}</div>`:''}`).join('');
+  if(s){const r=search(s),g=r.filter(x=>x.p).slice(0,20),f=r.filter(x=>x.t).slice(0,20);
+    out.innerHTML=`<h2>${r.length?'Results for':'Nothing for'} “${esc(s)}”</h2>${r.length?'':'<p>Try one plain word, such as tire, screen or key.</p>'}`+g.map(x=>`<a class="r" href="#${x.p.id}"><b>${esc(x.p.h||x.z.n)}</b><small>${esc(x.z.c.n)}, ${esc(x.z.n)}</small>${(x.ls.length?x.ls:x.p.x).slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('<br>')}</a>`).join('')+(f.length?`<h4>On Ford’s site</h4><ul class="src">${f.map(x=>`<li><a target="_blank" rel="noopener" href="${esc(link(x.t.u,x.t.p))}">${esc(x.t.t)}</a></li>`).join('')}</ul>`:'');return}
+  if(!ch)out.innerHTML=`<h2>Contents</h2>${savedHTML()}<div class="toc">${CH.map(c=>`<div><b><a href="#${c.id}">${c.n}</a></b><p>${c.s.map(x=>`<a href="#${x.id}">${esc(x.n)}</a>`).join('')}</p></div>`).join('')}</div>`;
+  else{const i=CH.indexOf(ch),p=CH[i-1],n=CH[i+1];out.innerHTML=`<h2>${ch.n}</h2><p class="jump">${ch.s.map(x=>`<a href="#${x.id}">${esc(x.n)}</a>`).join('')}</p>${ch.s.map(secHTML).join('')}<div class="next">${p?`<a href="#${p.id}">Previous: ${p.n}</a>`:'<span></span>'}${n?`<a href="#${n.id}">Next: ${n.n}</a>`:''}</div>`}
+  const on=nav.querySelector('[aria-current]');if(on&&innerWidth<=860)nav.scrollLeft=on.offsetLeft-nav.offsetLeft-16;
+  spy();if(jump){if(foc)$(foc)?.scrollIntoView();else if(scrollY>150)scrollTo(0,document.querySelector('header').offsetHeight)}}
+function spy(){const v=[...out.querySelectorAll('section')].filter(e=>e.getBoundingClientRect().top<160).at(-1);nav.querySelectorAll('div a').forEach(a=>a.classList.toggle('on',v&&a.hash==='#'+v.id))}
+addEventListener('scroll',spy,{passive:true});
+q.addEventListener('input',()=>{render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');
+  if(b){const u=b.dataset.s;saved=saved.includes(u)?saved.filter(x=>x!==u):[u,...saved];try{localStorage.setItem('mache-saved',JSON.stringify(saved))}catch{}b.setAttribute('aria-pressed',saved.includes(u));return}
+  const a=e.target.closest('a[href^="#"]');if(a){q.value='';if(a.hash===location.hash)render(1)}});
+addEventListener('hashchange',()=>render(1));
+render(1);
+}
+</script></body></html>
