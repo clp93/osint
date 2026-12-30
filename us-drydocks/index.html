@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>US drydock map</title>
+<meta name="description" content="An interactive map of US drydocks 400 feet or longer, drawn from OpenStreetMap data in OpenStreetMap's own colours. Pan and zoom from the whole country down to a single dock, filter by length, use, region and owner, search yards, and open each dock's size, status, notes and source. A slippy map or shipyard atlas with a side list and numbered pins.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#1b1d1f,#eceeef);--mute:light-dark(#5a6066,#a5adb3);--line:light-dark(#dde1e4,#34393d);--soft:light-dark(#f2f4f5,#23272a);--link:light-dark(#0b57b0,#8ab8f5);
+--build:light-dark(#c2161c,#ff7b76);--launch:light-dark(#c25500,#ffa04d);--could:light-dark(#7536b0,#c79bf2);--repair:light-dark(#1a63c4,#7fb2ff);--out:light-dark(#62686d,#a5adb3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans",Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+.app{display:grid;grid-template-rows:52dvh minmax(0,1fr);height:100dvh}
+.stage{position:relative;background:#aad3df;color:#1b1d1f;color-scheme:light}
+#map{position:absolute;inset:0;font-family:inherit}
+.side{overflow:auto;border-top:1px solid var(--line);padding:18px 18px 32px}
+@media(min-width:760px){.app{grid-template:100dvh/minmax(300px,370px) minmax(0,1fr)}.stage{grid-column:2;grid-row:1}.side{grid-column:1;grid-row:1;border:0;border-right:1px solid var(--line)}}
+h1{font-size:28px;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.2;margin:6px 0 2px}
+h3{font-size:16px;margin:0;line-height:1.3}
+p{margin:0 0 10px}
+.mu{color:var(--mute)}.sm{font-size:13px;line-height:1.45}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+input[type=search],select{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--link);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:20px;background:none;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.chips button[aria-pressed=false] i{opacity:.25}
+i.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+#sum{margin:16px 0 4px;font-weight:600;padding-top:14px;border-top:1px solid var(--line)}
+#list{list-style:none;margin:0 -8px;padding:0}
+#list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 8px;border-radius:6px;cursor:pointer}
+#list button:hover{background:var(--soft)}#list button:focus-visible{outline:2px solid var(--link)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row b{font-weight:600;line-height:1.3}.row span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--soft);margin:5px 0 3px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.back{border:0;background:none;color:var(--link);min-height:44px;padding:0;cursor:pointer;font-weight:600}
+.dock{border-top:1px solid var(--line);padding:14px 0}
+.dock.on{background:var(--soft);margin:0 -18px;padding:14px 18px}
+.big{font-size:24px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.use{display:flex;gap:7px;align-items:center;font-weight:600;font-size:14px;margin:2px 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.links button{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;cursor:pointer}
+.links>*{min-height:32px;display:inline-flex;align-items:center}
+details{margin-top:20px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details li{margin:6px 0}details ul{padding-left:18px;margin:0}
+.key{position:absolute;right:10px;bottom:34px;background:#fff;border-radius:6px;box-shadow:0 1px 5px #0006;padding:8px 12px;font-size:13px;line-height:1.35;z-index:2;display:grid;gap:5px;max-width:240px}
+.key div{display:flex;gap:8px;align-items:center}.key .sq{width:12px;height:12px;border:2px solid #333;background:#3333;flex:none}
+@media(max-width:759px){.key{display:none}}
+#msg{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;padding:7px 14px;border-radius:6px;box-shadow:0 1px 5px #0006;font-size:13px;z-index:2;max-width:80%}
+[hidden]{display:none!important}
+.maplibregl-ctrl-attrib{font-size:12px}.maplibregl-ctrl-group button{width:40px;height:40px}
+</style>
+</head>
+<body>
+<div class="app">
+<main class="stage" aria-label="Map"><div id="map"></div><div id="msg" role="status">Loading map…</div>
+<div class="key" id="key"></div></main>
+<aside class="side" id="side">
+<section id="browse">
+<h1>US drydocks for oceangoing ships</h1>
+<p class="mu">Every dock found that is 400 ft or longer. Only a few are used to build ships. Most are for repair.</p>
+<label for="q">Search</label><input type="search" id="q" placeholder="Yard, city, state or dock" autocomplete="off">
+<label for="min">Minimum length: <output id="minv" for="min">400 ft</output></label><input type="range" id="min" min="400" max="1200" step="50" value="400">
+<div class="lab" id="ul">Use</div><div class="chips" id="chips" role="group" aria-labelledby="ul"></div>
+<div class="two"><div><label for="reg">Region</label><select id="reg"><option value="">All regions</option></select></div>
+<div><label for="own">Owner</label><select id="own"><option value="">All owners</option><option>Private</option><option>Government</option></select></div></div>
+<p id="sum" role="status"></p><ul id="list"></ul>
+</section>
+<section id="detail" hidden></section>
+<details><summary>About this map</summary><ul class="sm">
+<li>Streets, water, piers and buildings near the yards are OpenStreetMap data, taken from the Overture Maps release of 16 December 2026 and drawn in OpenStreetMap's style. It is a snapshot, not live map tiles.</li>
+<li>The zoomed-out map (coasts, state lines, highways, cities) is Natural Earth. Street detail covers the area around each yard only.</li>
+<li>Outlined docks were matched to a shape in OpenStreetMap. Other docks sit on their yard's pin, because their exact spot isn't mapped.</li>
+<li>Closed yards come from a check of 146 sites tied to shipbuilding from World War I to the Gulf War. Drydock-shaped water was added only where a written source confirms a dock. The sites were also checked in USGS aerial photos.</li>
+<li>Survey lengths are the largest ship that fits. Navy and news lengths are the dock itself. They are not exactly comparable.</li>
+<li>Uses come from the US Maritime Administration's (MARAD) survey where it states one. Otherwise they are a judgement from what the yard does.</li>
+<li>Great Lakes docks are long enough, but ships must fit the St. Lawrence Seaway limit of 740 × 78 ft to reach the ocean.</li>
+<li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, via <a href="https://overturemaps.org">Overture Maps</a>.</li></ul></details>
+</aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const IDX=[["casotte",-88.555,30.313,-88.465,30.377],["bath",-69.86,43.873,-69.77,43.937],["groton",-72.125,41.313,-72.035,41.377],["philly",-75.225,39.858,-75.135,39.922],["nns",-76.485,36.958,-76.395,37.022],["jax",-81.465,30.361,-81.375,30.425],["norfolk",-76.32,36.806,-76.23,36.87],["bayonne",-74.115,40.632,-74.025,40.696],["boston",-71.073,42.313,-70.983,42.392],["caddell",-74.165,40.611,-74.075,40.675],["detyens",-80.01,32.828,-79.92,32.892],["brooklyn",-74.015,40.668,-73.925,40.732],["sparrows",-76.535,39.183,-76.445,39.247],["pasc",-88.6,30.313,-88.51,30.377],["mobile",-88.08,30.653,-87.99,30.717],["galv",-94.855,29.278,-94.765,29.342],["tampa",-82.48,27.898,-82.39,27.962],["sandiego",-117.185,32.653,-117.095,32.717],["natcity",-117.16,32.623,-117.07,32.687],["seattle",-122.4,47.553,-122.31,47.617],["portland",-122.765,45.535,-122.675,45.599],["lakeunion",-122.375,47.605,-122.285,47.669],["mare",-122.315,38.063,-122.225,38.127],["everett",-122.265,47.948,-122.175,48.012],["anacortes",-122.652,48.486,-122.562,48.55],["erie",-80.115,42.118,-80.025,42.182],["sturgeon",-87.43,44.813,-87.34,44.877],["superior",-92.125,46.703,-92.035,46.767],["toledo",-83.525,41.648,-83.435,41.712],["honolulu",-157.925,21.283,-157.835,21.347],["sanjuan",-66.135,18.423,-66.045,18.487],["ketchikan",-131.735,55.323,-131.645,55.387],["nnsy",-76.34,36.788,-76.25,36.852],["pnsy",-70.78,43.048,-70.69,43.112],["psns",-122.685,47.528,-122.595,47.592],["pearl",-158.005,21.321,-157.915,21.385],["bangor",-122.775,47.708,-122.685,47.772],["kings",-81.565,30.768,-81.475,30.832],["ptloma",-117.285,32.668,-117.195,32.732],["hunters",-122.41,37.693,-122.32,37.757],["quincy",-71.017,42.211,-70.927,42.275],["lorain",-82.215,41.435,-82.125,41.499],["ceiba",-65.665,18.197,-65.575,18.261],["richmond",-122.415,37.874,-122.325,37.938],["potrero",-122.43,37.733,-122.34,37.797],["savannah",-81.15,32.06,-81.06,32.124]];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const USE={build:['Builds ships in dock','#c2161c'],launch:['Launches ships built on land','#d96000'],could:['Yard could build','#7536b0'],repair:['Repair','#1a63c4'],out:['Out of service','#62686d']};
+const ORDER=Object.keys(USE);
+const PLACE={o:'Matched to an OpenStreetMap outline.',s:'Location read off the OpenStreetMap shoreline.',p:'Location read off a USGS aerial photo.',y:'Shown at the yard. The exact spot isn’t mapped.',a:'Approximate: the harbor area only.'};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ft=n=>Math.round(n).toLocaleString('en-US');
+const S={q:'',min:400,off:[],reg:'',own:'',sel:null,dock:-1};
+let Y=[],map=null,ready=false;
+const fc=f=>({type:'FeatureCollection',features:f});
+const dot=u=>`<i class="dot" style="--c:var(--${u})"></i>`;
+$('key').innerHTML=ORDER.map(k=>`<div><i class="dot" style="--c:${USE[k][1]}"></i>${USE[k][0]}</div>`).join('')+'<div><i class="sq"></i>Dock outline (zoom in)</div><div><i class="dot" style="--c:#24282d"></i>Mixed uses</div><div class="sm">Number = docks at that spot</div>';
+
+const hits=y=>y.d.filter(d=>d.l>=S.min&&!S.off.includes(d.r)&&(!S.reg||y.r==S.reg)&&(!S.own||y.o==S.own)&&(!S.q||`${y.n} ${y.c} ${y.s} ${d.n} ${d.t} ${d.s}`.toLowerCase().includes(S.q)));
+const top=ds=>ORDER.find(k=>ds.some(d=>d.r==k));
+const hitsNow=()=>Y.map(y=>[y,hits(y)]).filter(a=>a[1].length);
+
+const render=()=>{
+  const H=hitsNow().sort((a,b)=>Math.max(...b[1].map(d=>d.l))-Math.max(...a[1].map(d=>d.l))),n=H.reduce((s,a)=>s+a[1].length,0);
+  $('minv').textContent=ft(S.min)+' ft';
+  $('sum').textContent=n?`${n} dock${n>1?'s':''} at ${H.length} yard${H.length>1?'s':''}, longest first`:'No docks match. Try a shorter length or fewer filters.';
+  $('chips').innerHTML=ORDER.map(k=>`<button data-k="${k}" aria-pressed="${!S.off.includes(k)}">${dot(k)}${USE[k][0]}</button>`).join('');
+  $('list').innerHTML=H.map(([y,ds])=>{const m=Math.max(...ds.map(d=>d.l)),t=top(ds);return `<li><button data-id="${y.id}"><div class="row"><b>${esc(y.n)}</b><span>${ft(m)} ft</span></div><div class="bar"><i style="--c:var(--${t});width:${m/21.67}%"></i></div><div class="sm mu">${esc(y.c)}, ${esc(y.s)} · ${ds.length} dock${ds.length>1?'s':''}</div></button></li>`}).join('');
+  paint();
+};
+const detail=()=>{
+  const y=Y.find(v=>v.id==S.sel);$('browse').hidden=!!y;$('detail').hidden=!y;if(!y)return;
+  $('detail').innerHTML=`<button class="back" id="back">‹ All docks</button><h2 tabindex="-1" id="dh">${esc(y.n)}</h2><p class="mu">${esc(y.c)}, ${esc(y.s)} · ${esc(y.o)}</p>`+
+  y.d.map((d,i)=>`<article class="dock${i==S.dock?' on':''}" id="d${i}"><h3>${esc(d.n)}</h3><div class="big">${ft(d.l)}${d.w?' × '+ft(d.w):''} ft</div><div class="use">${dot(d.r)}${USE[d.r][0]}</div>
+  <p class="sm">${esc(d.t)} dock. ${d.b=='Dock itself'?'Size of the dock itself.':'Largest ship that fits.'} Status: ${esc(d.s.toLowerCase())}.${d.w?'':' Width not found.'}</p>${d.x?`<p class="sm">${esc(d.x)}</p>`:''}
+  <p class="sm mu">${PLACE[d.p]} ${d.k=='2 sources'?'Backed by two sources.':d.k=='Conflicting'?'Sources conflict.':'One source.'}</p>
+  <div class="links sm">${'osp'.includes(d.p)?`<button data-fly="${i}">Zoom to dock</button>`:''}<a href="https://www.openstreetmap.org/?mlat=${d.at[1]}&amp;mlon=${d.at[0]}#map=16/${d.at[1]}/${d.at[0]}" target="_blank" rel="noopener">OpenStreetMap</a><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.un)}</a></div></article>`).join('');
+};
+const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
+const select=(id,o={})=>{
+  S.sel=id;S.dock=o.dock??-1;detail();if(!o.hash)setHash(id);paint();
+  const y=Y.find(v=>v.id==id);if(!y){if(o.focus)$('q').focus({preventScroll:true});return}
+  if(S.dock>=0)$('d'+S.dock).scrollIntoView({block:'nearest'});else $('side').scrollTop=0;
+  if(o.focus)$('dh').focus({preventScroll:true});
+  if(ready&&!o.stay){const b=new maplibregl.LngLatBounds();b.extend(y.at);y.d.forEach(d=>b.extend(d.at));map.fitBounds(b,{padding:90,maxZoom:14.6,animate:!RM,duration:1800})}
+};
+const flyDock=i=>{const d=Y.find(v=>v.id==S.sel).d[i];S.dock=i;document.querySelectorAll('.dock').forEach((e,j)=>e.classList.toggle('on',j==i));paint();if(ready)map.flyTo({center:d.at,zoom:16,animate:!RM,duration:1400})};
+
+const paint=()=>{
+  if(!ready)return;const H=hitsNow(),yf=[],df=[],lf=[];
+  for(const [y,ds] of H){
+    yf.push({type:'Feature',properties:{id:y.id,n:ds.length,u:top(ds),t:y.n,all:y.all?1:0,on:y.id==S.sel?1:0},geometry:{type:'Point',coordinates:y.at}});
+    for(const d of ds)if('osp'.includes(d.p)){const p={id:y.id,i:y.d.indexOf(d),u:d.r,on:y.id==S.sel&&y.d.indexOf(d)==S.dock?1:0,t:/ ft$/.test(d.n)?d.n.replace(', ','\n'):`${d.n}\n${ft(d.l)} ft`,g:d.g?1:0};
+      lf.push({type:'Feature',properties:p,geometry:{type:'Point',coordinates:d.at}});
+      if(d.g)df.push({type:'Feature',properties:p,geometry:{type:'Polygon',coordinates:[d.g]}})}
+  }
+  map.getSource('yards').setData(fc(yf));map.getSource('docks').setData(fc(df));map.getSource('dockpt').setData(fc(lf));
+};
+
+/* Street detail: one file per yard area, fetched when it comes into view.
+   Record: [kind, class, name, rings]; rings are delta-coded integers in 1e-5 degrees. */
+const cache={};let shown='';
+const decode=a=>a.map(r=>{let x=0,y=0;const pts=[];
+  const rings=r[3].map(c=>{const o=[];x=y=0;for(let i=0;i<c.length;i+=2){x+=c[i];y+=c[i+1];o.push([x/1e5,y/1e5])}return o});
+  const line=r[0]=='ro'||r[0]=='ra'||r[0]=='wl'||(r[0]=='pi'&&r[1]===1);
+  return {type:'Feature',properties:{k:r[0],c:r[1],n:r[2]||''},geometry:line?{type:'LineString',coordinates:rings[0]}:{type:'Polygon',coordinates:rings}}});
+const load=n=>cache[n]??=fetch(`map/${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(decode).catch(()=>{delete cache[n];return null});
+const area=async()=>{
+  if(!ready)return;const b=map.getBounds();
+  const w=map.getZoom()<10?[]:IDX.filter(i=>i[1]<b.getEast()&&i[3]>b.getWest()&&i[2]<b.getNorth()&&i[4]>b.getSouth()).map(i=>i[0]);
+  const key=w.join();if(key==shown||(!w.length))return;shown=key;
+  $('msg').hidden=false;$('msg').textContent='Loading streets…';
+  const p=await Promise.all(w.map(load));if(shown!=key)return;
+  if(p.includes(null)){shown='';$('msg').textContent='Some street detail didn’t load. Move the map to try again.'}else $('msg').hidden=true;
+  map.getSource('osm').setData(fc(p.flatMap(a=>a||[])));
+};
+
+const F=['Noto Sans Regular'],k=v=>['==',['get','k'],v];
+const col=(p,m,e)=>['match',['get',p],...Object.entries(m).flat(),e];
+const use=col('u',Object.fromEntries(ORDER.map(u=>[u,USE[u][1]])),'#333');
+const wd=(...s)=>['interpolate',['exponential',1.6],['zoom'],...s];
+const rd=(id,c,color,case_,w,min=0)=>[
+ {id:id+'c',type:'line',source:'osm',minzoom:min,filter:['all',k('ro'),['==',['get','c'],c]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':case_,'line-width':wd(10,w*.35+.6,14,w*1.3+1.4,17,w*5+2)}},
+ {id,type:'line',source:'osm',minzoom:min,filter:['all',k('ro'),['==',['get','c'],c]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':wd(10,w*.35,14,w*1.3,17,w*5)}}];
+const halo={'text-halo-color':'#ffffffd9','text-halo-width':1.4};
+const layers=ov=>[
+ {id:'sea',type:'background',paint:{'background-color':'#aad3df'}},
+ {id:'land',type:'fill',source:'land',paint:{'fill-color':'#f2efe9'}},
+ {id:'lakes',type:'fill',source:'lakes',paint:{'fill-color':'#aad3df'}},
+ {id:'hw3',type:'line',source:'roads',minzoom:7,filter:['==',['get','k'],3],paint:{'line-color':'#eedd9a','line-width':1}},
+ {id:'hw2',type:'line',source:'roads',minzoom:5.5,filter:['==',['get','k'],2],paint:{'line-color':'#f5b9a4','line-width':wd(5,.6,10,2.4)}},
+ {id:'hw1',type:'line',source:'roads',minzoom:3.6,filter:['==',['get','k'],1],paint:{'line-color':'#e892a2','line-width':wd(4,.6,10,3.4)}},
+ {id:'st',type:'line',source:'lines',filter:['==',['get','k'],1],paint:{'line-color':'#a98bab','line-width':1,'line-dasharray':[4,2]}},
+ {id:'ct',type:'line',source:'lines',filter:['==',['get','k'],0],paint:{'line-color':'#8d618b','line-width':1.8}},
+ {id:'bg',type:'fill',source:'osm',filter:k('bg'),paint:{'fill-color':'#f2efe9'}},
+ {id:'lu',type:'fill',source:'osm',filter:k('lu'),paint:{'fill-color':col('c',{ind:'#ebdbe8',mil:'#f3e3dd',grn:'#cdebb0',res:'#e6e4e0',com:'#f2dad9',sch:'#ffffe5',wood:'#add19e',sand:'#fff1ba'},'#eee')}},
+ {id:'wa',type:'fill',source:'osm',filter:k('wa'),paint:{'fill-color':'#aad3df'}},
+ {id:'wl',type:'line',source:'osm',minzoom:12,filter:k('wl'),paint:{'line-color':'#aad3df','line-width':1.6}},
+ {id:'pi',type:'fill',source:'osm',filter:['all',k('pi'),['==',['geometry-type'],'Polygon']],paint:{'fill-color':'#f2efe9','fill-outline-color':'#c9c2b6'}},
+ {id:'pl',type:'line',source:'osm',minzoom:13,filter:['all',k('pi'),['==',['geometry-type'],'LineString']],paint:{'line-color':'#f2efe9','line-width':wd(13,1,17,5)}},
+ ...rd('r7',7,'#fff','#c9c5be',.7,14.5),...rd('r6',6,'#fff','#c4bfb8',1.1,12.5),...rd('r5',5,'#fff','#ada8a0',1.7,11),...rd('r4',4,'#f7fabf','#8f9a3c',2.1),...rd('r3',3,'#fcd6a4','#b0813a',2.4),...rd('r2',2,'#f9b29c','#cf6649',2.7),...rd('r1',1,'#e892a2','#dc5f80',3),
+ {id:'ra',type:'line',source:'osm',minzoom:12.5,filter:k('ra'),paint:{'line-color':'#8a8a8a','line-width':wd(12,.6,17,2.4)}},
+ {id:'bu',type:'fill',source:'osm',minzoom:13,filter:k('bu'),paint:{'fill-color':'#d9d0c9','fill-outline-color':'#b9aca0'}},
+ {id:'df',type:'fill',source:'docks',minzoom:11,paint:{'fill-color':use,'fill-opacity':['case',['==',['get','on'],1],.6,.34]}},
+ {id:'dl',type:'line',source:'docks',minzoom:11,paint:{'line-color':use,'line-width':['case',['==',['get','on'],1],4,2.4]}},
+ {id:'rn',type:'symbol',source:'osm',minzoom:13,filter:['all',k('ro'),['<=',['get','c'],6],['!=',['get','n'],'']],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':F,'text-size':11,'symbol-spacing':320},paint:{'text-color':'#444',...halo}},
+ {id:'wn',type:'symbol',source:'osm',minzoom:11.5,filter:['all',['any',k('wa'),k('wl')],['!=',['get','n'],'']],layout:{'text-field':['get','n'],'text-font':F,'text-size':12,'text-max-width':8,'text-padding':12},paint:{'text-color':'#3d7893','text-halo-color':'#ffffff99','text-halo-width':1}},
+ {id:'an',type:'symbol',source:'osm',minzoom:13.5,filter:['all',['any',k('lu'),k('bu'),k('pi')],['!=',['get','n'],'']],layout:{'text-field':['get','n'],'text-font':F,'text-size':11,'text-max-width':8,'text-padding':8},paint:{'text-color':'#665a68',...halo}},
+ {id:'pc',type:'symbol',source:'places',maxzoom:12.5,filter:['<=',['get','r'],['step',['zoom'],1,3.6,2,4.6,4,6,6,7,8,8.5,10]],layout:{'text-field':['get','n'],'text-font':F,'text-size':['interpolate',['linear'],['zoom'],3,11,10,15],'text-variable-anchor':['bottom','top','left','right'],'text-radial-offset':1.3,'symbol-sort-key':['-',0,['get','p']]},paint:{'text-color':'#222',...halo}},
+ {id:'cl',type:'circle',source:'yards',filter:['has','point_count'],paint:{'circle-color':'#2b2f33','circle-radius':['step',['get','n'],15,10,19,25,23],'circle-stroke-color':'#fff','circle-stroke-width':2.5}},
+ {id:'cn',type:'symbol',source:'yards',filter:['has','point_count'],layout:{'text-field':['to-string',['get','n']],'text-font':F,'text-size':14,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#fff'}},
+ {id:'yo',type:'circle',source:'yards',filter:['all',['!',['has','point_count']],['==',['get','on'],1],['any',['==',['get','all'],0],['<',['zoom'],14]]],paint:{'circle-color':'#0000','circle-radius':18,'circle-stroke-color':'#111','circle-stroke-width':3}},
+ {id:'yc',type:'circle',source:'yards',filter:['all',['!',['has','point_count']],['any',['==',['get','all'],0],['<',['zoom'],14]]],paint:{'circle-color':use,'circle-radius':12,'circle-stroke-color':'#fff','circle-stroke-width':2.5}},
+ {id:'yn',type:'symbol',source:'yards',filter:['all',['!',['has','point_count']],['any',['==',['get','all'],0],['<',['zoom'],14]]],layout:{'text-field':['to-string',['get','n']],'text-font':F,'text-size':13,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#fff'}},
+ {id:'yt',type:'symbol',source:'yards',minzoom:8.5,filter:['all',['!',['has','point_count']],['any',['==',['get','all'],0],['<',['zoom'],14]]],layout:{'text-field':['get','t'],'text-font':['Noto Sans Bold'],'text-size':13,'text-max-width':11,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.3},paint:{'text-color':'#111','text-halo-color':'#fff','text-halo-width':2}},
+ {id:'dp',type:'circle',source:'dockpt',minzoom:13,filter:['==',['get','g'],0],paint:{'circle-color':use,'circle-radius':['case',['==',['get','on'],1],10,7],'circle-stroke-color':'#fff','circle-stroke-width':2.5}},
+ {id:'dt',type:'symbol',source:'dockpt',minzoom:13.6,layout:{'text-field':['get','t'],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['center','left','right','top','bottom'],'text-radial-offset':1,'text-max-width':14},paint:{'text-color':'#111','text-halo-color':'#fff','text-halo-width':2}}];
+
+const US=[[-125,24.3],[-66.5,49.5]];
+const startMap=ov=>{
+  if(!self.maplibregl){$('msg').textContent='The map library didn’t load. The list still works.';return}
+  const src=d=>({type:'geojson',data:d,tolerance:.2});
+  const sources={osm:{...src(fc([])),maxzoom:15,buffer:32},docks:{...src(fc([])),tolerance:0},dockpt:src(fc([])),yards:{...src(fc([])),cluster:true,clusterRadius:34,clusterMaxZoom:9,clusterProperties:{n:['+',['get','n']]}}};
+  for(const o of ov)sources[o.k]=src(o.d);
+  try{map=new maplibregl.Map({container:'map',style:{version:8,sources,layers:layers()},bounds:US,fitBoundsOptions:{padding:16},minZoom:1.5,maxZoom:18,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:false,renderWorldCopies:false})}
+  catch(e){$('msg').textContent='This browser can’t draw the map. The list still works.';return}
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.addControl({onAdd(){const d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';d.innerHTML='<button type="button" title="Show the lower 48 states" aria-label="Show the lower 48 states" style="font-weight:700">US</button><button type="button" title="Show Alaska and Hawaii too" aria-label="Show Alaska and Hawaii too" style="font-weight:700;font-size:12px">All</button>';const[b,c]=d.children;b.onclick=()=>map.fitBounds(US,{padding:16,animate:!RM});c.onclick=()=>map.fitBounds([[-161,16],[-64,57]],{padding:16,animate:!RM});return d},onRemove(){}},'top-right');
+  map.addControl(new maplibregl.ScaleControl({unit:'imperial'}),'bottom-left');
+  map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}),'bottom-right');
+  self.__map=map;
+  map.on('load',()=>{ready=true;$('msg').hidden=true;paint();const h=location.hash.slice(1);if(Y.some(y=>y.id==(S.sel||h)))select(S.sel||h,{hash:1,dock:S.dock});area()});
+  map.on('moveend',area);
+  const P=['cl','yc','dp','df'];
+  map.on('click',async e=>{const f=map.queryRenderedFeatures(e.point,{layers:P})[0];if(!f)return;const p=f.properties;
+    if(p.cluster){const z=await map.getSource('yards').getClusterExpansionZoom(p.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+.3,animate:!RM});return}
+    if('i' in p)select(p.id,{dock:p.i,stay:1});else select(p.id,{stay:map.getZoom()>12})});
+  map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:P}).length?'pointer':''});
+};
+
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render()});
+$('min').addEventListener('input',e=>{S.min=+e.target.value;render()});
+$('reg').addEventListener('change',e=>{S.reg=e.target.value;render()});
+$('own').addEventListener('change',e=>{S.own=e.target.value;render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.k;S.off=S.off.includes(u)?S.off.filter(x=>x!=u):[...S.off,u];render();$('chips').querySelector(`[data-k=${u}]`).focus()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.id,{focus:1})});
+$('detail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='back')select(null,{focus:1});else if(b.dataset.fly)flyDock(+b.dataset.fly)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);select(Y.some(y=>y.id==h)?h:null,{hash:1})});
+
+const start=async s=>{
+  if(s&&s.S){Object.assign(S,s.S);$('q').value=S.q;$('min').value=S.min;$('own').value=S.own}
+  const j=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  try{Y=await j('docks.json')}catch(e){$('sum').textContent='The dock list didn’t load. Reload the page to try again.';return}
+  $('reg').insertAdjacentHTML('beforeend',[...new Set(Y.map(y=>y.r))].sort().map(r=>`<option>${esc(r)}</option>`).join(''));$('reg').value=S.reg;
+  render();const h=location.hash.slice(1);if(Y.some(y=>y.id==h)){S.sel=h}detail();
+  try{startMap(await j('map/overview.json'))}catch(e){$('msg').textContent='The map didn’t load. The list still works.'}
+};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
